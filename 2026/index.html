@@ -2,593 +2,553 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>2026 New Year Experience - Interactive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>2025 Year in Review — D'Verse by Dhairya Shah</title>
     <link rel="canonical" href="https://d-verse.in/2026/">
-    <meta name="description" content="2026 New Year Interactive Timeline by Dhairya Shah on D'Verse">
-    <meta property="og:title" content="2026 New Year Experience - D'Verse">
+    <meta name="description" content="A month-by-month timeline of D'Verse milestones from 2025 by Dhairya Shah.">
+    <meta name="theme-color" content="#090a0d">
+    <meta property="og:title" content="2025 Year in Review — D'Verse">
+    <meta property="og:description" content="A month-by-month timeline of D'Verse milestones from 2025 by Dhairya Shah.">
     <meta property="og:url" content="https://d-verse.in/2026/">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- React & ReactDOM -->
-    <script crossorigin="" src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin="" src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <!-- Babel for JSX -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <!-- Framer Motion -->
-    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
-    <!-- Google Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="../D_Ai_Logo.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            background-color: #050505;
-            color: #ffffff;
-            font-family: 'Courier New', Courier, monospace;
-            overflow: hidden;
-            margin: 0;
-        }
-        
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #00ffff; border-radius: 3px; }
+        :root {
+            --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+            --font-body: 'Geist', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-        /* CRT Scanline Effect */
-        .crt-overlay {
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
+            --bg-canvas: #090a0d;
+            --bg-chrome: rgba(9, 10, 13, 0.78);
+            --bg-surface: #12141a;
+            --bg-surface-hover: #171a22;
+            --bg-pill: rgba(255, 255, 255, 0.06);
+            --bg-pill-hover: rgba(255, 255, 255, 0.12);
+
+            --ink-primary: #f4f4f5;
+            --ink-secondary: #a1a1aa;
+            --ink-muted: #71717a;
+            --ink-on-accent: #090a0d;
+
+            --accent-solid: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --accent-tint: rgba(56, 189, 248, 0.14);
+            --accent-border: rgba(56, 189, 248, 0.34);
+
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.18);
+            --image-outline: oklch(1 0 0 / 0.1);
+            --rail-line: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.45) 12%, rgba(56, 189, 248, 0.45) 88%, transparent 100%);
+            --ambient-glow: radial-gradient(ellipse 75% 45% at 25% 0%, rgba(56, 189, 248, 0.09), transparent 68%);
+
+            --radius-inner: 12px;
+            --card-pad: 16px;
+            --radius-card: calc(var(--radius-inner) + var(--card-pad));
+            --radius-pill: 999px;
+            --radius-control: 10px;
+
+            --container-max: 960px;
+            --header-height: 72px;
+            --ease-out: cubic-bezier(0.2, 0, 0, 1);
+            --dur-fast: 150ms;
+            --dur-base: 220ms;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-family: var(--font-body);
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            overflow-x: clip;
+            scroll-padding-block-start: calc(var(--header-height) + 24px);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color-scheme: dark;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background-color: var(--bg-canvas);
+            background-image: var(--ambient-glow);
+            background-attachment: fixed;
+            color: var(--ink-primary);
+            overflow-x: clip;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        :where(a, button):focus-visible {
+            outline: 2px solid var(--accent-solid);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            inset-inline-start: 12px;
+            z-index: 300;
+            padding: 0.625rem 1rem;
+            border-radius: var(--radius-control);
+            background-color: var(--accent-solid);
+            color: var(--ink-on-accent);
+            font-weight: 600;
+            text-decoration: none;
+            transform: translateY(-200%);
+        }
+
+        .skip-link:focus-visible {
+            transform: translateY(0);
+            outline: 2px solid var(--ink-primary);
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            min-height: var(--header-height);
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-chrome);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-block: 0.75rem;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            color: var(--ink-primary);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.625rem 1.125rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-pill);
+            color: var(--ink-primary);
+            font-family: var(--font-body);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform var(--dur-fast) var(--ease-out),
+                        background-color var(--dur-fast) var(--ease-out),
+                        border-color var(--dur-fast) var(--ease-out);
+        }
+
+        .btn:not(:disabled):active {
+            transform: scale(0.96);
+        }
+
+        @media (hover: hover) {
+            .btn:hover {
+                background-color: var(--bg-pill-hover);
+            }
+        }
+
+        main {
+            padding-block: clamp(2rem, 5vh, 3.5rem) clamp(4rem, 8vh, 6rem);
+        }
+
+        .hero {
+            margin-block-end: clamp(2.25rem, 5vh, 3.5rem);
+            max-width: 40rem;
+        }
+
+        .hero-title {
+            margin: 0 0 0.75rem 0;
+            font-family: var(--font-display);
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            color: var(--ink-primary);
+            text-wrap: balance;
+            overflow-wrap: break-word;
+            min-width: 0;
+        }
+
+        .hero-subtitle {
+            margin: 0 0 1.25rem 0;
+            font-size: 1.0625rem;
+            color: var(--ink-secondary);
+            max-width: 56ch;
+            text-wrap: pretty;
+        }
+
+        /* Optional Fireworks Replay Modal */
+        .video-panel {
+            margin-block-end: 2.5rem;
+            border-radius: var(--radius-card);
+            padding: var(--card-pad);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .video-player {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-inner);
+            background-color: var(--bg-canvas);
+            outline: 1px solid var(--image-outline);
+            outline-offset: -1px;
+        }
+
+        /* Timeline layout */
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding-inline-start: 2rem;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            inset-inline-start: 7px;
+            width: 2px;
+            background: var(--rail-line);
+        }
+
+        .milestone {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 1.5rem;
+            align-items: center;
+            padding: var(--card-pad);
+            border-radius: var(--radius-card);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            transition: border-color var(--dur-base) var(--ease-out),
+                        background-color var(--dur-base) var(--ease-out);
+        }
+
+        .milestone::before {
+            content: "";
+            position: absolute;
+            top: 2rem;
+            inset-inline-start: calc(-2rem + 2px);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent-solid);
+            border: 2px solid var(--bg-canvas);
+        }
+
+        @media (hover: hover) {
+            .milestone:hover {
+                background-color: var(--bg-surface-hover);
+                border-color: var(--border-strong);
+            }
+            .milestone:hover .milestone-img {
+                transform: scale(1.025);
+            }
+        }
+
+        .milestone-media {
+            border-radius: var(--radius-inner);
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background-color: var(--bg-canvas);
+        }
+
+        .milestone-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            outline: 1px solid var(--image-outline);
+            outline-offset: -1px;
+            border-radius: var(--radius-inner);
+            transition: transform 320ms var(--ease-out);
+        }
+
+        .milestone-body {
+            min-width: 0;
+            padding: 0.25rem;
+        }
+
+        .milestone-date {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.1875rem 0.625rem;
+            border-radius: var(--radius-pill);
+            background-color: var(--accent-tint);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-hover);
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            margin-block-end: 0.75rem;
+        }
+
+        .milestone-title {
+            margin: 0 0 0.5rem 0;
+            font-family: var(--font-display);
+            font-size: 1.375rem;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+            color: var(--ink-primary);
+            text-wrap: balance;
+        }
+
+        .milestone-desc {
+            margin: 0;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: var(--ink-secondary);
+            text-wrap: pretty;
+        }
+
+        .milestone-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            margin-block-start: 0.75rem;
+            min-height: 44px;
+            color: var(--accent-hover);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: from-font;
+        }
+
+        .timeline-footer {
+            display: flex;
+            justify-content: flex-start;
+            margin-block-start: 3rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 760px) {
+            .milestone {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1rem;
+            }
+            .timeline {
+                padding-inline-start: 1.5rem;
+            }
+            .milestone::before {
+                inset-inline-start: calc(-1.5rem + 2px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+            .milestone:hover .milestone-img {
+                transform: none;
+            }
         }
     </style>
 </head>
 <body>
-<div id="root"></div>
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
-<script type="text/babel">
-    const { useState, useEffect, useRef, useMemo, useCallback } = React;
-    const { motion, AnimatePresence } = window.Motion;
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../" class="brand-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"/>
+                </svg>
+                <span>Back to D'Verse</span>
+            </a>
 
-    // --- CONFIGURATION ---
-    const PHASE = {
-        COUNTDOWN: 'countdown',
-        VIDEO: 'video',
-        TIMELINE: 'timeline'
-    };
+            <button id="toggle-video-btn" type="button" class="btn" aria-expanded="false" aria-controls="fireworks-panel">
+                Watch fireworks clip
+            </button>
+        </div>
+    </header>
 
-    const THEME = {
-        CYAN: '#00ffff',
-        RED: '#ff003c',
-        YELLOW: '#fcee0a',
-        WHITE: '#ffffff'
-    };
+    <main id="main-content" class="container">
+        <section class="hero" aria-labelledby="timeline-heading">
+            <h1 id="timeline-heading" class="hero-title">2025 Year in Review</h1>
+            <p class="hero-subtitle">How D'Verse grew from a single domain purchase in January into a connected ecosystem of apps, films, and games.</p>
+        </section>
 
-    // VIDEO URL
-    const VIDEO_URL = "https://github.com/Dcode9/D-verse/raw/828e4ea2262913c2ae30dc76d3c33c7d4cb909ce/Happy_Fireworks_Video.mp4";
+        <section id="fireworks-panel" class="video-panel hidden" aria-label="2026 New Year fireworks video">
+            <video id="fireworks-video" class="video-player" src="../Happy_Fireworks_Video.mp4" controls playsinline preload="metadata"></video>
+        </section>
 
-    // --- TIMELINE DATA & IMAGE PLACEHOLDERS ---
-    // PASTE YOUR GITHUB IMAGE PERMALINKS HERE
-    const TIMELINE_DATA = [
-        {
-            year: "Jan - Feb 2025",
-            title: "THE FOUNDATION",
-            desc: "The journey began with a commitment to digital ownership. I officially purchased the domain for 'D'Verse' d-verse.in, moving my work from local concepts to a live web identity. This established the central hub for all my future projects.",
-            color: "border-cyan-500 shadow-cyan-500/20",
-            textColor: "text-cyan-400",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/Jan.png" // Paste Link Here
-        },
-        {
-            year: "Mar - Apr 2025",
-            title: "THE AI UPGRADE",
-            desc: "I secured access to the Google AI Pro Offer, unlocking Veo 3. This was a technological turning point, giving me the ability to generate high-fidelity AI video content, which became the backbone of my storytelling workflow.",
-            color: "border-cyan-500 shadow-cyan-500/20",
-            textColor: "text-cyan-400",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/Mar.png" // Paste Link Here
-        },
-        {
-            year: "May 2025",
-            title: "THE HAPPY PRINCE",
-            desc: "Merging my academic syllabus with my new tools, I produced my first major narrative adaptation: 'The Happy Prince' (Class 9, Chapter 5). This project proved that AI could be used to visualize complex literary themes effectively. Watch now on films.d-verse.in .",
-            color: "border-gray-500 shadow-white/10",
-            textColor: "text-gray-300",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/unamed.jpg" // Paste Link Here
-        },
-        {
-            year: "June 2025",
-            title: "WEATHERING THE STORM",
-            desc: "Pushing the technical limits of Veo 3, I created 'Weathering the Storm in Ersama' (Class 9, Chapter 6). This project required advanced prompting to simulate realistic weather effects and cyclone imagery, marking a step up in my production quality. Watch now on films.d-verse.in .",
-            color: "border-gray-500 shadow-white/10",
-            textColor: "text-gray-300",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/May.png" // Paste Link Here
-        },
-        {
-            year: "July 2025",
-            title: "D'AI & D'GAMES",
-            desc: "I expanded the 'D'Verse' portal into a multi-faceted platform. I launched 'D'AI' to showcase my generation capabilities and developed 'D'Games', where I not only designed the interface but successfully integrated playable web games for user interaction. Go to games.d-verse.in .",
-            color: "border-cyan-500 shadow-cyan-500/20",
-            textColor: "text-cyan-400",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/June.png" // Paste Link Here
-        },
-        {
-            year: "Aug 2025",
-            title: "D'FILMS LAUNCH",
-            desc: "I officially launched my YouTube channel, D'Films. This marked my transition to a public creator. By the end of the year, the channel garnered 14 subscribers and over 2,400 views, serving as the primary broadcast medium for my work. Subscribe to youtube.com/@D_FilmsYT!",
-            color: "border-red-500 shadow-red-500/20",
-            textColor: "text-red-400",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/July.png" // Paste Link Here
-        },
-        {
-            year: "Sep - Oct 2025",
-            title: "SPEED & DESIGN",
-            desc: "In the fall, I released 'D'AI - Scary Fast', a showcase of rapid creative workflows. Simultaneously, I took on professional design work for 'SBF', my father's startup, creating tangible assets like ID cards and conference boards. Visit ai.d-verse.in .",
-            color: "border-yellow-500 shadow-yellow-500/20",
-            textColor: "text-yellow-400",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/August.png" // Paste Link Here
-        },
-        {
-            year: "Nov 2025",
-            title: "PROJECT KINTSUGI",
-            desc: "Targeting the global stage, I developed the 'D'Films' Web App specifically for the 1 Billion Followers Summit. I wrote, directed, and produced 'Project Kintsugi' as my entry. Although it didn't reach the Top 12, the project was a masterclass in meeting professional deadlines and web app deployment. Watch the film at-  https://youtu.be/fNQuhxf5ARQ .",
-            color: "border-yellow-500 shadow-yellow-500/20",
-            textColor: "text-yellow-400",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/Sep.png" // Paste Link Here
-        },
-        {
-            year: "Dec 2025",
-            title: "THE BEGGAR",
-            desc: "Closing the year strong, I began production on 'The Beggar' (Class 9, Chapter 10). Unlike previous projects, this was designed as a realistic animated film, utilizing all the techniques I had refined throughout 2025. This ran in parallel with building the HTML foundation for the next iteration of the D'Verse portal.",
-            color: "border-red-500 shadow-red-500/20",
-            textColor: "text-red-400",
-            imageUrl: "https://github.com/Dcode9/D-verse/blob/1d7135ebb21bfaa537982b855a2c2a5e866d9c66/Dec.png" // Paste Link Here
-        }
-    ];
-
-    // --- FLOWING GRADIENT BACKGROUND ---
-    const SubtleBackground = () => {
-        const canvasRef = useRef(null);
-        
-        useEffect(() => {
-            const canvas = canvasRef.current;
-            const ctx = canvas.getContext('2d');
-            let w, h, t = 0;
-
-            const resize = () => {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-            };
-            window.addEventListener('resize', resize);
-            resize();
-
-            const run = () => {
-                t += 0.002;
-                // Clear
-                ctx.fillStyle = '#050505';
-                ctx.fillRect(0, 0, w, h);
-
-                // Create moving gradient points
-                const g = ctx.createLinearGradient(0, 0, w, h);
-                // Subtle shifting colors
-                const c1 = Math.sin(t) * 20 + 20; // Dark Blue range
-                const c2 = Math.cos(t * 0.7) * 20 + 40; // Purple/Magenta range
-                
-                g.addColorStop(0, `hsl(240, 50%, ${5 + Math.sin(t)*2}%)`);
-                g.addColorStop(0.5, `hsl(280, 40%, ${8 + Math.cos(t)*2}%)`);
-                g.addColorStop(1, `hsl(200, 50%, ${5 + Math.sin(t*1.2)*2}%)`);
-                
-                ctx.fillStyle = g;
-                ctx.fillRect(0, 0, w, h);
-
-                requestAnimationFrame(run);
-            };
-            run();
-        }, []);
-
-        return <canvas ref={canvasRef} className="absolute inset-0 z-0" />;
-    };
-
-    // --- ODOMETER DIGIT (PURE TEXT) ---
-    const OdometerDigit = ({ value, label }) => {
-        const displayValue = value.toString().padStart(2, '0');
-        
-        return (
-            <div className="flex flex-col items-center mx-2 md:mx-4">
-                <div className="relative h-24 md:h-40 w-32 md:w-48 flex items-center justify-center">
-                    <AnimatePresence mode="popLayout" initial={false}>
-                        <motion.div
-                            key={displayValue}
-                            initial={{ y: "50%", opacity: 0, filter: "blur(15px)" }}
-                            animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-                            exit={{ y: "-50%", opacity: 0, filter: "blur(15px)", position: "absolute" }}
-                            transition={{ duration: 0.6, ease: "anticipate" }}
-                            className="flex items-center justify-center"
-                        >
-                            <span className="text-6xl md:text-9xl font-mono font-bold text-white tabular-nums leading-none">
-                                {displayValue}
-                            </span>
-                        </motion.div>
-                    </AnimatePresence>
+        <section class="timeline" aria-label="2025 milestones">
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../Jan.png" alt="Early D'Verse domain setup" class="milestone-img" loading="eager">
                 </div>
-                {label && <span className="text-[10px] md:text-xs text-cyan-500/60 font-mono tracking-[0.3em] uppercase mt-2">{label}</span>}
-            </div>
-        );
-    };
-
-    // --- PHYSICS PARTICLE ENGINE (STEERING + COLLISION) ---
-    const ParticleTextEngine = ({ text, intensity, width, height }) => {
-        const canvasRef = useRef(null);
-        const particlesRef = useRef([]);
-        const targetPointsRef = useRef([]);
-        const prevTextRef = useRef(text);
-        
-        const DENSITY = 5; 
-        const PARTICLE_SIZE = intensity >= 2 ? 3 : 2.5;
-        const BASE_PARTICLES = 1500;
-
-        // Generate Target Points
-        const scanText = useCallback((currentText) => {
-            const tempCanvas = document.createElement('canvas');
-            const tempCtx = tempCanvas.getContext('2d');
-            tempCanvas.width = width;
-            tempCanvas.height = height;
-            tempCtx.font = `900 ${Math.min(width, height) * 0.35}px "Arial Black", sans-serif`;
-            tempCtx.textAlign = 'center';
-            tempCtx.textBaseline = 'middle';
-            tempCtx.fillStyle = 'white';
-            tempCtx.fillText(currentText, width / 2, height / 2);
-            const imageData = tempCtx.getImageData(0, 0, width, height).data;
-            const points = [];
-            for (let y = 0; y < height; y += DENSITY) {
-                for (let x = 0; x < width; x += DENSITY) {
-                    const index = (y * width + x) * 4;
-                    if (imageData[index + 3] > 128) points.push({ x, y });
-                }
-            }
-            return points;
-        }, [width, height]);
-
-        // Initialize Particles Off-Screen
-        useEffect(() => {
-            if (particlesRef.current.length === 0) {
-                for (let i = 0; i < BASE_PARTICLES; i++) {
-                    const edge = Math.floor(Math.random() * 4);
-                    let x, y;
-                    switch(edge) {
-                        case 0: x = Math.random() * width; y = -50; break;
-                        case 1: x = width + 50; y = Math.random() * height; break;
-                        case 2: x = Math.random() * width; y = height + 50; break;
-                        case 3: x = -50; y = Math.random() * height; break;
-                    }
-                    particlesRef.current.push({
-                        x, y, vx: 0, vy: 0,
-                        color: THEME.CYAN
-                    });
-                }
-            }
-        }, []);
-
-        // Update Targets
-        useEffect(() => {
-            // Always update targets
-            targetPointsRef.current = text ? scanText(text) : [];
-            
-            // Burst Effect if text changed (and it's a number)
-            if (text !== prevTextRef.current) {
-                const isNum = !isNaN(parseInt(text));
-                if(isNum) {
-                    particlesRef.current.forEach(p => {
-                        const angle = Math.random() * Math.PI * 2;
-                        const force = Math.random() * 50;
-                        p.vx += Math.cos(angle) * force;
-                        p.vy += Math.sin(angle) * force;
-                    });
-                }
-                prevTextRef.current = text;
-            }
-        }, [text, width, height, scanText]);
-
-        const getParticleColor = (val) => {
-            const num = parseInt(val);
-            if (isNaN(num)) return THEME.CYAN;
-            if (num === 5) return '#facc15';
-            if (num === 4) return '#fb923c';
-            if (num === 3) return '#f87171';
-            if (num === 2) return '#dc2626';
-            if (num === 1) return '#ffffff';
-            return THEME.CYAN;
-        };
-
-        useEffect(() => {
-            const canvas = canvasRef.current;
-            const ctx = canvas.getContext('2d');
-            let frameId;
-
-            const update = () => {
-                ctx.clearRect(0, 0, width, height);
-                
-                const targets = targetPointsRef.current;
-                const particles = particlesRef.current;
-                const activeColor = getParticleColor(text);
-
-                particles.forEach((p, i) => {
-                    let forceX = 0;
-                    let forceY = 0;
-
-                    if (i < targets.length) {
-                        const target = targets[i];
-                        let tx = target.x;
-                        let ty = target.y;
-
-                        // 5-0 Vibration (Jitter target)
-                        if (intensity === 2) {
-                            tx += (Math.random() - 0.5) * 8;
-                            ty += (Math.random() - 0.5) * 8;
-                        }
-
-                        // STEERING: ARRIVE
-                        const dx = tx - p.x;
-                        const dy = ty - p.y;
-                        const dist = Math.sqrt(dx*dx + dy*dy);
-                        
-                        // Fast arrival
-                        const speed = dist * 0.1; 
-                        forceX += (dx / dist) * speed;
-                        forceY += (dy / dist) * speed;
-                    } else {
-                        // Orbit center if unused
-                        const cx = width/2;
-                        const cy = height/2;
-                        const dx = cx - p.x;
-                        const dy = cy - p.y;
-                        forceX += dx * 0.001;
-                        forceY += dy * 0.001;
-                    }
-
-                    // SEPARATION (Collision approximation)
-                    for (let j = Math.max(0, i - 10); j < Math.min(particles.length, i + 10); j++) {
-                        if (i === j) continue;
-                        const other = particles[j];
-                        const dx = p.x - other.x;
-                        const dy = p.y - other.y;
-                        const distSq = dx*dx + dy*dy;
-                        const minDist = PARTICLE_SIZE * 2.5; 
-                        
-                        if (distSq > 0 && distSq < minDist * minDist) {
-                            const dist = Math.sqrt(distSq);
-                            const push = (minDist - dist) / dist; 
-                            forceX += dx * push * 0.5;
-                            forceY += dy * push * 0.5;
-                        }
-                    }
-
-                    p.vx += forceX;
-                    p.vy += forceY;
-                    p.vx *= 0.85; // Damping
-                    p.vy *= 0.85;
-
-                    p.x += p.vx;
-                    p.y += p.vy;
-
-                    // Draw
-                    ctx.fillStyle = activeColor;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, PARTICLE_SIZE, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-
-                frameId = requestAnimationFrame(update);
-            };
-            update();
-            return () => cancelAnimationFrame(frameId);
-        }, [width, height, text, intensity, PARTICLE_SIZE]); // Added PARTICLE_SIZE to dependency
-
-        return <canvas ref={canvasRef} width={width} height={height} className="absolute inset-0 z-20" />;
-    };
-
-    // --- MAIN APP ---
-    const App = () => {
-        const [phase, setPhase] = useState(PHASE.COUNTDOWN);
-        const [timeLeft, setTimeLeft] = useState(0); 
-        const [windowSize, setWindowSize] = useState({ w: window.innerWidth, h: window.innerHeight });
-        const [isLive, setIsLive] = useState(true); 
-        const videoRef = useRef(null);
-
-        // --- IST TIME SYNC ---
-        useEffect(() => {
-            const calculateTimeLeft = () => {
-                const targetDate = new Date("2026-01-01T00:00:00+05:30").getTime();
-                const now = Date.now();
-                return Math.max(0, Math.floor((targetDate - now) / 1000));
-            };
-
-            if (isLive) setTimeLeft(calculateTimeLeft());
-
-            const interval = setInterval(() => {
-                if (isLive) {
-                    const remaining = calculateTimeLeft();
-                    setTimeLeft(remaining);
-                    if (remaining <= 0 && phase === PHASE.COUNTDOWN) triggerVideo();
-                } else {
-                    setTimeLeft(prev => {
-                        const next = Math.max(0, prev - 1);
-                        if (next <= 0 && phase === PHASE.COUNTDOWN) triggerVideo();
-                        return next;
-                    });
-                }
-            }, 1000);
-            return () => clearInterval(interval);
-        }, [phase, isLive]);
-
-        const triggerVideo = () => {
-            if (videoRef.current) {
-                videoRef.current.style.display = 'block';
-                videoRef.current.play().catch(e => console.log("Autoplay prevented:", e));
-            }
-            setPhase(PHASE.VIDEO);
-            
-            // Auto transition to Timeline after video finishes (approx 10s)
-            setTimeout(() => {
-                setPhase(PHASE.TIMELINE);
-            }, 12000); 
-        };
-
-        useEffect(() => {
-            const handleResize = () => setWindowSize({ w: window.innerWidth, h: window.innerHeight });
-            window.addEventListener('resize', handleResize);
-            return () => window.removeEventListener('resize', handleResize);
-        }, []);
-
-        const intensity = useMemo(() => {
-            if (timeLeft <= 5 && timeLeft > 0) return 2; 
-            if (timeLeft <= 10) return 1; 
-            return 0; 
-        }, [timeLeft]);
-
-        const timeParts = useMemo(() => {
-            const h = Math.floor(timeLeft / 3600);
-            const m = Math.floor((timeLeft % 3600) / 60);
-            const s = Math.floor(timeLeft % 60);
-            return { h, m, s };
-        }, [timeLeft]);
-
-        return (
-            <div className="relative w-full h-screen overflow-hidden bg-black text-white">
-                <SubtleBackground />
-                <div className="absolute inset-0 crt-overlay z-50 pointer-events-none"></div>
-
-                {/* --- VIDEO LAYER --- */}
-                <motion.div
-                    className="absolute inset-0 z-40 pointer-events-none"
-                    initial={{ opacity: 0 }}
-                    animate={phase === PHASE.VIDEO ? { opacity: 1 } : (phase === PHASE.TIMELINE ? { opacity: 0, filter: "blur(20px)" } : { opacity: 0 })}
-                    transition={{ duration: 2 }}
-                >
-                    <video 
-                        ref={videoRef}
-                        className="w-full h-full object-cover"
-                        style={{ display: 'none' }} 
-                        src={VIDEO_URL}
-                        preload="auto"
-                        playsInline
-                        muted={false} 
-                    />
-                </motion.div>
-
-                {/* --- COUNTDOWN LAYER --- */}
-                <AnimatePresence>
-                    {phase === PHASE.COUNTDOWN && (
-                        <motion.div 
-                            key="countdown" 
-                            className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden z-30"
-                            exit={{ opacity: 0, scale: 1.5, filter: "blur(10px)" }}
-                            transition={{ duration: 1 }}
-                        >
-                            {timeLeft <= 10 ? (
-                                <ParticleTextEngine text={timeLeft > 0 ? timeLeft.toString() : ""} intensity={intensity} width={windowSize.w} height={windowSize.h} />
-                            ) : (
-                                <div className="flex items-baseline gap-2 md:gap-6">
-                                    <OdometerDigit value={timeParts.h} label="HRS" />
-                                    <div className="text-4xl md:text-8xl font-mono text-zinc-600 pb-4 animate-pulse">:</div>
-                                    <OdometerDigit value={timeParts.m} label="MIN" />
-                                    <div className="text-4xl md:text-8xl font-mono text-zinc-600 pb-4 animate-pulse">:</div>
-                                    <OdometerDigit value={timeParts.s} label="SEC" />
-                                </div>
-                            )}
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
-                {/* --- TIMELINE LAYER --- */}
-                <div className={`absolute inset-0 z-20 transition-opacity duration-1000 overflow-y-auto ${phase === PHASE.TIMELINE ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-                    <TimelineView />
+                <div class="milestone-body">
+                    <span class="milestone-date">Jan – Feb 2025</span>
+                    <h2 class="milestone-title">The foundation</h2>
+                    <p class="milestone-desc">Purchased the d-verse.in domain, moving work from local prototypes to a live web home that anchors every project in the ecosystem.</p>
                 </div>
-            </div>
-        );
-    };
+            </article>
 
-    // --- TIMELINE VIEW ---
-    const TimelineView = () => {
-        return (
-            <div className="min-h-screen bg-transparent pb-20 pt-20">
-                <div className="sticky top-0 bg-black/80 backdrop-blur-md z-50 p-6 border-b border-gray-800 flex justify-between items-center mb-10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-                    <h2 className="text-xl md:text-2xl font-bold tracking-widest text-white">MY JOURNEY <span className="text-cyan-500">2025</span></h2>
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../Mar.png" alt="AI video workflow milestone" class="milestone-img" loading="lazy">
                 </div>
-
-                <div className="max-w-4xl mx-auto px-6 relative">
-                    {/* Glowing Central Line */}
-                    <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-cyan-500 to-transparent opacity-50 shadow-[0_0_15px_cyan]"></div>
-                    
-                    {TIMELINE_DATA.map((evt, idx) => (
-                        <motion.div 
-                            key={idx}
-                            initial={{ opacity: 0, y: 100, scale: 0.9 }}
-                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ duration: 0.6, type: "spring", bounce: 0.3 }}
-                            className={`flex flex-col md:flex-row items-center mb-32 relative ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
-                        >
-                            {/* Connector Dot */}
-                            <div className="absolute left-0 md:left-1/2 w-6 h-6 -ml-3 rounded-full bg-black border-2 border-white shadow-[0_0_20px_white] z-10 flex items-center justify-center">
-                                <div className={`w-2 h-2 rounded-full ${evt.textColor.replace('text', 'bg')}`}></div>
-                            </div>
-                            
-                            <div className={`w-full md:w-1/2 md:px-12 pl-12`}>
-                                <div className={`
-                                    bg-zinc-900/60 border border-white/5 
-                                    p-6 rounded-xl backdrop-blur-lg 
-                                    hover:bg-zinc-900/80 transition-all duration-300
-                                    hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]
-                                    ${evt.color} shadow-lg
-                                `}>
-                                    {/* IMAGE PLACEHOLDER AREA */}
-                                    <div className="h-48 bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10 overflow-hidden relative group-hover:border-white/30 transition-all">
-                                        {evt.imageUrl ? (
-                                            <img src={evt.imageUrl} alt={evt.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
-                                        ) : (
-                                            <>
-                                                <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-                                                <div className="text-center z-10 p-4">
-                                                    <span className="material-symbols-outlined text-4xl text-gray-600 mb-2 block animate-pulse">image</span>
-                                                    <span className="text-[10px] font-mono text-gray-500 tracking-widest uppercase">
-                                                        Paste Image URL in Code<br/>[ Index: {idx} ]
-                                                    </span>
-                                                </div>
-                                            </>
-                                        )}
-                                    </div>
-
-                                    <div className="text-5xl font-black text-white/5 absolute top-2 right-4 select-none pointer-events-none">{evt.year.split(' ')[0]}</div>
-                                    <div className={`text-xs font-bold tracking-[0.2em] mb-2 ${evt.textColor}`}>{evt.year}</div>
-                                    <h3 className="text-2xl font-bold text-white mb-3 relative z-10">{evt.title}</h3>
-                                    <p className="text-gray-400 font-mono text-sm leading-relaxed">{evt.desc}</p>
-                                </div>
-                            </div>
-                            <div className="hidden md:block w-1/2"></div>
-                        </motion.div>
-                    ))}
-
-                    {/* RETURN BUTTON */}
-                    <div className="flex justify-center pb-20 mt-20">
-                        <a 
-                            href="https://d-verse.in" 
-                            className="
-                                px-8 py-4 rounded-full 
-                                bg-white/10 border border-white/20 
-                                text-white font-bold tracking-widest 
-                                hover:bg-white/20 hover:scale-105 hover:border-cyan-500 hover:text-cyan-400 hover:shadow-[0_0_30px_rgba(0,255,255,0.3)]
-                                transition-all duration-300 backdrop-blur-md
-                                flex items-center gap-3
-                            "
-                        >
-                            <span className="material-symbols-outlined">home</span>
-                            RETURN TO D'VERSE
-                        </a>
-                    </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">Mar – Apr 2025</span>
+                    <h2 class="milestone-title">The AI upgrade</h2>
+                    <p class="milestone-desc">Unlocked Google AI Pro and Veo 3, opening up high-fidelity generative video as the backbone of a new storytelling workflow.</p>
                 </div>
-            </div>
-        );
-    };
+            </article>
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
-</script>
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../unnamed.jpg" alt="Scene from The Happy Prince adaptation" class="milestone-img" loading="lazy">
+                </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">May 2025</span>
+                    <h2 class="milestone-title">The Happy Prince</h2>
+                    <p class="milestone-desc">Produced the first full narrative adaptation—Class 9, Chapter 5—merging school literature with AI-generated cinema.</p>
+                    <a href="https://films.d-verse.in" class="milestone-link">Watch on D'Films</a>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../May.png" alt="Scene from Weathering the Storm in Ersama" class="milestone-img" loading="lazy">
+                </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">Jun 2025</span>
+                    <h2 class="milestone-title">Weathering the Storm</h2>
+                    <p class="milestone-desc">Adapted Weathering the Storm in Ersama (Class 9, Chapter 6) with multi-stage cyclone and weather prompting in Veo 3.</p>
+                    <a href="https://films.d-verse.in" class="milestone-link">Watch on D'Films</a>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../June.png" alt="D'Ai and D'Games portal launch" class="milestone-img" loading="lazy">
+                </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">Jul 2025</span>
+                    <h2 class="milestone-title">D'Ai and D'Games</h2>
+                    <p class="milestone-desc">Expanded D'Verse into a multi-app platform with D'Ai for generative tools and D'Games for playable browser games.</p>
+                    <a href="https://games.d-verse.in" class="milestone-link">Play on D'Games</a>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../July.png" alt="D'Films YouTube channel launch" class="milestone-img" loading="lazy">
+                </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">Aug 2025</span>
+                    <h2 class="milestone-title">D'Films launch</h2>
+                    <p class="milestone-desc">Launched the D'Films YouTube channel to share original adaptations publicly, crossing 14 subscribers and 2,400 views by year-end.</p>
+                    <a href="https://youtube.com/@D_FilmsYT" class="milestone-link">Visit D'Films on YouTube</a>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../August.png" alt="D'Ai Scary Fast release and print design work" class="milestone-img" loading="lazy">
+                </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">Sep – Oct 2025</span>
+                    <h2 class="milestone-title">Speed and design</h2>
+                    <p class="milestone-desc">Shipped D'Ai Scary Fast for rapid creative workflows alongside real-world print and conference design work for SBF.</p>
+                    <a href="https://ai.d-verse.in" class="milestone-link">Open D'Ai</a>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../Sep.png" alt="Project Kintsugi short film frame" class="milestone-img" loading="lazy">
+                </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">Nov 2025</span>
+                    <h2 class="milestone-title">Project Kintsugi</h2>
+                    <p class="milestone-desc">Wrote, directed, and produced Project Kintsugi and built the D'Films web app for the 1 Billion Followers Summit.</p>
+                    <a href="https://youtu.be/fNQuhxf5ARQ" class="milestone-link">Watch Project Kintsugi</a>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-media">
+                    <img src="../Dec.png" alt="The Beggar animated film production" class="milestone-img" loading="lazy">
+                </div>
+                <div class="milestone-body">
+                    <span class="milestone-date">Dec 2025</span>
+                    <h2 class="milestone-title">The Beggar</h2>
+                    <p class="milestone-desc">Started production on The Beggar (Class 9, Chapter 10) as a realistic animated short while building the next iteration of the D'Verse portal.</p>
+                </div>
+            </article>
+        </section>
+
+        <div class="timeline-footer">
+            <a href="../" class="btn">Return to D'Verse</a>
+        </div>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggle-video-btn');
+        const panel = document.getElementById('fireworks-panel');
+        const video = document.getElementById('fireworks-video');
+
+        toggleBtn.addEventListener('click', () => {
+            const willShow = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willShow);
+            toggleBtn.setAttribute('aria-expanded', String(willShow));
+            toggleBtn.textContent = willShow ? 'Hide fireworks clip' : 'Watch fireworks clip';
+            if (!willShow && video) {
+                video.pause();
+            }
+        });
+    </script>
 </body>
 </html>

@@ -2,522 +2,1431 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>D'Verse by Dhairya Shah</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>D'Verse — Creative &amp; Software Ecosystem by Dhairya Shah</title>
     <link rel="canonical" href="https://d-verse.in/">
-    <meta name="description" content="D'Verse - Central Portal and Ecosystem Hub by Dhairya Shah">
-    <meta property="og:title" content="D'Verse - Dhairya Shah Ecosystem">
-    <meta property="og:description" content="Your portal to the D'Universe: D'Tunes, D'Ai, D'Quest, D'Films, and more.">
+    <meta name="description" content="D'Verse is the central portal for Dhairya Shah's apps: D'Tunes, D'Ai, D'Quest, D'Apps, D'Films, MathLab, ScienceLab, WebBoard, and D'Games.">
+    <meta name="theme-color" content="#090a0d">
+    <meta property="og:title" content="D'Verse — Dhairya Shah Ecosystem">
+    <meta property="og:description" content="Music, AI, games, films, and interactive labs connected under one account.">
     <meta property="og:url" content="https://d-verse.in/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="D'Verse - Dhairya Shah Ecosystem">
-    <link rel="icon" href="https://raw.githubusercontent.com/Dcode9/D-verse/main/D_Ai_Logo.ico" type="image/x-icon">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts & Icons -->
+    <meta name="twitter:title" content="D'Verse — Dhairya Shah Ecosystem">
+    <meta name="twitter:description" content="Music, AI, games, films, and interactive labs connected under one account.">
+    <link rel="icon" href="D_Ai_Logo.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Design tokens: single source of truth for palette, type, spacing, radii, and motion */
         :root {
-            --text-primary: #f9fafb;
-            --accent-cyan: #22d3ee;
-            --accent-purple: #9f7aea;
-            --accent-blue: #6a82fb;
-            --accent-red: #ff416c;
+            --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+            --font-body: 'Geist', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+            --bg-canvas: #090a0d;
+            --bg-chrome: rgba(9, 10, 13, 0.72);
+            --bg-surface: rgba(18, 20, 26, 0.78);
+            --bg-surface-solid: #12141a;
+            --bg-surface-hover: rgba(26, 30, 39, 0.88);
+            --bg-surface-elevated: rgba(22, 25, 33, 0.92);
+            --bg-overlay: rgba(9, 10, 13, 0.82);
+            --bg-pill: rgba(255, 255, 255, 0.06);
+            --bg-pill-hover: rgba(255, 255, 255, 0.11);
+            --bg-track: rgba(255, 255, 255, 0.2);
+            --bg-scrim:
+                radial-gradient(ellipse 80% 55% at 20% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
+                linear-gradient(180deg, rgba(9, 10, 13, 0.58) 0%, rgba(9, 10, 13, 0.86) 60%, #090a0d 100%);
+            --bg-procedural: radial-gradient(ellipse 70% 50% at 15% 10%, rgba(56, 189, 248, 0.09), transparent 70%);
+            --bg-orb-fallback: radial-gradient(circle at 32% 28%, rgba(56, 189, 248, 0.24), rgba(18, 20, 26, 0.92) 72%);
+
+            --ink-primary: #f4f4f5;
+            --ink-secondary: #a1a1aa;
+            --ink-muted: #71717a;
+            --ink-on-accent: #090a0d;
+
+            --accent-solid: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --accent-tint: rgba(56, 189, 248, 0.14);
+            --accent-border: rgba(56, 189, 248, 0.34);
+
+            --danger-ink: #f87171;
+            --danger-hover: #fca5a5;
+            --danger-tint: rgba(248, 113, 113, 0.12);
+            --success-solid: #34d399;
+
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.18);
+            --image-outline: oklch(1 0 0 / 0.1);
+            --mask-circle: -webkit-radial-gradient(white, black);
+
+            --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+            --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 20px 44px -16px rgba(0, 0, 0, 0.72);
+            --shadow-panel: 0 24px 64px -16px rgba(0, 0, 0, 0.75);
+
+            --radius-inner: 12px;
+            --card-pad: 12px;
+            --radius-card: calc(var(--radius-inner) + var(--card-pad));
+            --radius-panel: 20px;
+            --radius-control: 10px;
+            --radius-pill: 999px;
+
+            --container-max: 1200px;
+            --header-height: 72px;
+            --ease-out: cubic-bezier(0.2, 0, 0, 1);
+            --dur-fast: 150ms;
+            --dur-base: 220ms;
         }
 
-        /* --- GLOBAL SCROLLBAR HIDING --- */
-        ::-webkit-scrollbar { width: 0px; height: 0px; background: transparent; }
-        html { scrollbar-width: none; -ms-overflow-style: none; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-family: var(--font-body);
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            overflow-x: clip;
+            scroll-padding-block-start: calc(var(--header-height) + 24px);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color-scheme: dark;
+        }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #050505;
-            color: var(--text-primary);
-            margin: 0; padding: 0;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-            width: 100vw; height: 100vh;
+            margin: 0;
+            min-height: 100dvh;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            overflow-x: clip;
+            line-height: 1.55;
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Background Layer (LOCKED) */
+        ::selection {
+            background-color: var(--accent-tint);
+            color: var(--ink-primary);
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            inset-inline-start: 12px;
+            z-index: 300;
+            padding: 0.625rem 1rem;
+            border-radius: var(--radius-control);
+            background-color: var(--accent-solid);
+            color: var(--ink-on-accent);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            transform: translateY(-200%);
+        }
+
+        .skip-link:focus-visible {
+            transform: translateY(0);
+            outline: 2px solid var(--ink-primary);
+            outline-offset: 3px;
+        }
+
+        /* Global instant focus-visible ring */
+        :where(a, button, input, textarea, label[tabindex]):focus-visible {
+            outline: 2px solid var(--accent-solid);
+            outline-offset: 3px;
+        }
+
+        /* Background canvas layer */
         .background-layer {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 0; pointer-events: none;
-            background-size: cover; background-position: center;
-            transition: background 0.5s ease;
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: var(--bg-canvas);
+            background-size: cover;
+            background-position: center;
         }
-        
-        /* Default Star Background */
+
+        .background-layer::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--bg-scrim);
+        }
+
         #procedural-bg {
-            position: absolute; inset: 0;
-            background: linear-gradient(135deg, #020204, #0a0a12);
+            position: absolute;
+            inset: 0;
+            background: var(--bg-procedural);
         }
 
-        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite alternate; }
-        @keyframes twinkle { from { opacity: 0.1; } to { opacity: 0.8; } }
+        /* Shared container */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: clamp(1.25rem, 4vw, 3rem);
+        }
 
-        /* --- LAYOUTS --- */
+        /* Top navigation bar */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            min-height: var(--header-height);
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-chrome);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-block: 0.75rem;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: 44px;
+            color: var(--ink-primary);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-pill);
+            background-color: var(--accent-solid);
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Controls & Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.625rem 1.125rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-pill);
+            color: var(--ink-primary);
+            font-family: var(--font-body);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            line-height: 1.2;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform var(--dur-fast) var(--ease-out),
+                        background-color var(--dur-fast) var(--ease-out),
+                        border-color var(--dur-fast) var(--ease-out),
+                        color var(--dur-fast) var(--ease-out);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-solid);
+            border-color: transparent;
+            color: var(--ink-on-accent);
+            font-weight: 600;
+        }
+
+        .btn-ghost {
+            border-color: transparent;
+            background-color: transparent;
+            color: var(--ink-secondary);
+        }
+
+        .btn-icon {
+            padding: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-control);
+        }
+
+        .btn:not(:disabled):active {
+            transform: scale(0.96);
+        }
+
+        .btn-with-icon {
+            padding-inline-start: 0.95rem;
+            padding-inline-end: 1.125rem;
+        }
+
+        @media (hover: hover) {
+            .btn:hover {
+                background-color: var(--bg-pill-hover);
+                border-color: var(--border-strong);
+            }
+            .btn-primary:hover {
+                background-color: var(--accent-hover);
+                border-color: transparent;
+            }
+            .btn-ghost:hover {
+                color: var(--ink-primary);
+                background-color: var(--bg-pill);
+                border-color: transparent;
+            }
+        }
+
+        /* Auth profile pill */
+        #auth-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-profile {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: 44px;
+            padding: 0.25rem 0.375rem;
+            border-radius: var(--radius-pill);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-pill);
+            object-fit: cover;
+            outline: 1px solid var(--image-outline);
+            outline-offset: -1px;
+            flex-shrink: 0;
+        }
+
+        .user-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding-inline-end: 0.25rem;
+        }
+
+        .user-name {
+            margin: 0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--ink-primary);
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .user-email {
+            margin: 0;
+            font-size: 0.75rem;
+            line-height: 1.25;
+            color: var(--ink-secondary);
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .logout-btn {
+            min-height: 36px;
+            min-width: 44px;
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            background-color: transparent;
+            color: var(--danger-ink);
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform var(--dur-fast) var(--ease-out),
+                        background-color var(--dur-fast) var(--ease-out),
+                        color var(--dur-fast) var(--ease-out);
+        }
+
+        .logout-btn:not(:disabled):active {
+            transform: scale(0.96);
+        }
+
+        @media (hover: hover) {
+            .logout-btn:hover {
+                color: var(--danger-hover);
+                background-color: var(--danger-tint);
+            }
+        }
+
+        /* Main content */
         main {
-            position: relative; z-index: 10;
-            width: 100%; height: 100%;
-        }
-
-        /* Desktop Side Scroll */
-        @media (min-width: 769px) {
-            body { overflow-y: auto; height: 350vh; } 
-            main { position: fixed; top: 0; left: 0; display: flex; align-items: center; padding-left: 10vw; }
-            /* Changed align-items from flex-start to center for vertical centering */
-            #horizontal-track { display: flex; align-items: center; gap: 6rem; will-change: transform; transition: transform 0.1s cubic-bezier(0.1, 0.5, 0.1, 1); }
-            
-            #auth-container { position: fixed; top: 2rem; right: 2rem; }
-            #controls-panel { position: fixed; top: 2rem; left: 2rem; }
-            
-            /* Edit Fab Location */
-            #edit-fab-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 50; }
-        }
-
-        /* Mobile Vertical Stack */
-        @media (max-width: 768px) {
-            body { height: auto; overflow-y: auto; }
-            main { display: flex; flex-direction: column; align-items: center; padding-top: 150px; padding-bottom: 50px; }
-            #horizontal-track { display: flex; flex-direction: column; align-items: center; gap: 5rem; }
-            
-            #auth-container { position: absolute; top: 1.5rem; right: 1.5rem; }
-            #controls-panel { position: relative; margin-bottom: 2rem; width: 90%; order: -1; }
-            
-            #edit-fab-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50; }
-        }
-
-        /* --- PORTAL COMPONENTS --- */
-        .portal-group {
-            display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
             position: relative;
+            z-index: 10;
+            flex: 1 0 auto;
+            padding-block-start: clamp(2rem, 4.5vh, 3.25rem);
+            padding-block-end: clamp(5.5rem, 10vh, 7rem);
+        }
+
+        /* Hero band: concise, above-the-fold at 1280x800 */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem 2rem;
+            margin-block-end: clamp(1.75rem, 3.5vh, 2.75rem);
+        }
+
+        .title-glass {
+            max-width: 38rem;
+            min-width: 0;
+        }
+
+        .hero-title {
+            margin: 0 0 0.625rem 0;
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5.2vw, 3.75rem);
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -0.025em;
+            color: var(--ink-primary);
+            text-wrap: balance;
+            overflow-wrap: break-word;
+            min-width: 0;
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: clamp(1rem, 1.4vw, 1.125rem);
+            line-height: 1.55;
+            color: var(--ink-secondary);
+            max-width: 52ch;
+            text-wrap: pretty;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Portal grid */
+        #horizontal-track {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .portal-group {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: var(--card-pad);
+            border-radius: var(--radius-card);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            text-decoration: none;
+            color: inherit;
+            min-width: 0;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform var(--dur-base) var(--ease-out),
+                        background-color var(--dur-base) var(--ease-out),
+                        border-color var(--dur-base) var(--ease-out),
+                        box-shadow var(--dur-base) var(--ease-out);
+        }
+
+        .portal-group:active {
+            transform: scale(0.96);
+        }
+
+        @media (hover: hover) {
+            .portal-group:hover {
+                transform: translateY(-2px);
+                background-color: var(--bg-surface-hover);
+                border-color: var(--border-strong);
+                box-shadow: var(--shadow-card-hover);
+            }
+            .portal-group:hover .portal-content {
+                transform: scale(1.04);
+            }
+            .portal-group:hover .portal-arrow {
+                transform: translate(2px, -2px);
+                color: var(--accent-solid);
+            }
+        }
+
+        .portal-visual {
+            position: relative;
+            border-radius: var(--radius-inner);
+            background: var(--bg-orb-fallback);
+            border: 1px solid var(--border-subtle);
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
 
         .portal-wrapper {
-            position: relative; cursor: pointer;
-            width: 300px; height: 300px;
-            flex-shrink: 0; display: flex; justify-content: center; align-items: center;
+            position: relative;
+            width: min(148px, 52%);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .portal-canvas {
-            position: absolute; inset: 0; width: 100%; height: 100%;
-            border-radius: 50%; z-index: 1;
-            /* Efficient Blur containment */
-            -webkit-mask-image: -webkit-radial-gradient(white, black);
-        }
-
-        .portal-tag {
-            position: absolute; top: 0px; right: 20px;
-            padding: 4px 10px; border-radius: 8px;
-            font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
-            color: #000; z-index: 10;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            transform: rotate(10deg); pointer-events: none;
-            letter-spacing: 0.05em;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            z-index: 1;
+            -webkit-mask-image: var(--mask-circle);
         }
 
         .portal-content {
-            position: relative; z-index: 2;
-            width: 100%; height: 100%;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            pointer-events: none; 
-        }
-
-        /* Blurred Label Below Sphere */
-        .glass-label {
-            background: rgba(20, 20, 20, 0.4);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px; /* Superellipse-ish rounded */
-            padding: 1rem 2rem;
-            text-align: center;
-            width: max-content;
-            transition: transform 0.3s ease, background 0.3s ease;
-        }
-        
-        .portal-group:hover .glass-label {
-            transform: translateY(5px);
-            background: rgba(40, 40, 40, 0.6);
-        }
-
-        /* D'Verse Title Background */
-        .title-glass {
-            background: rgba(10, 10, 10, 0.3);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            border-radius: 3rem; /* Superellipse feel */
-            padding: 2rem 3rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .portal-opening { animation: openPortal 0.8s forwards cubic-bezier(0.4, 0, 0.2, 1); }
-        @keyframes openPortal { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
-
-        /* UI Panels */
-        .glass-panel {
-            background: rgba(20, 20, 20, 0.6);
-            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-        }
-
-        /* Sign In Button (Glass Pill) */
-        .glass-pill-btn {
-            background: rgba(30, 30, 30, 0.3);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3), inset 0 0 10px rgba(255,255,255,0.05);
-            transition: all 0.3s ease;
-        }
-        .glass-pill-btn:hover {
-            background: rgba(50, 50, 50, 0.5);
-            box-shadow: 0 0 25px rgba(100,100,255,0.2), inset 0 0 20px rgba(255,255,255,0.1);
-            border-color: rgba(255,255,255,0.3);
-        }
-
-        /* Edit Icon (Circular) */
-        .edit-fab {
-            width: 50px; height: 50px;
-            border-radius: 50%;
             position: relative;
-            cursor: pointer;
-            overflow: hidden;
-            display: flex; justify-content: center; align-items: center;
-            transition: transform 0.2s ease;
+            z-index: 2;
+            width: 46%;
+            height: 46%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transition: transform var(--dur-base) var(--ease-out);
         }
-        .edit-fab:hover { transform: scale(1.1); }
-        .edit-fab canvas { position: absolute; inset: 0; z-index: 0; }
-        /* Edit Icon (Circular) - REMOVED OLD STYLES, NEW STYLES HANDLED BY GLASS-PILL-BTN CLASS */
-        
-        /* Sliders & Toggle */
-        input[type=range] { -webkit-appearance: none; background: transparent; cursor: pointer; }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
-            background: #ffffff; margin-top: -6px; box-shadow: 0 0 10px rgba(255,255,255,0.5);
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px;
-        }
-        .toggle-checkbox:checked { right: 0; border-color: #68D391; }
-        .toggle-checkbox:checked + .toggle-label { background-color: #68D391; }
-        
-        .dream-modal-overlay { background: rgba(0,0,0,0.85); z-index: 200; backdrop-filter: blur(5px); }
 
-        /* ===== D'Verse redesign: everything visible at once, no hidden side-scroll ===== */
-        body { height: auto !important; min-height: 100vh; overflow-y: auto; }
-        main { position: relative !important; display: block !important; height: auto !important; padding: 7rem clamp(1.25rem, 5vw, 5rem) 7rem !important; }
-        #horizontal-track {
-            display: grid !important; transform: none !important; transition: none !important;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 2.75rem 1.5rem; align-items: start; justify-items: center;
-            max-width: 1280px; margin: 0 auto;
+        .portal-content img,
+        .portal-content svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
-        #horizontal-track > :first-child { grid-column: 1 / -1; justify-self: start; padding: 0 !important; display: block !important; text-align: left; }
-        .title-glass { padding: 1.5rem 2rem !important; border-radius: 2rem !important; max-width: 560px; }
-        .title-glass h1 { font-size: clamp(2.75rem, 7vw, 5rem) !important; line-height: 1 !important; margin: 0 0 .5rem !important; }
-        .title-glass p { font-size: 1rem !important; }
-        .portal-group { gap: 1rem; width: 100%; max-width: 240px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-        .portal-group:hover { transform: translateY(-6px); }
-        .portal-group:active { transform: scale(.97); }
-        .portal-wrapper { width: min(190px, 100%) !important; height: auto !important; aspect-ratio: 1; }
-        .portal-content img, .portal-content svg { width: 42% !important; height: 42% !important; }
+
+        .portal-logo-photo {
+            border-radius: 50%;
+            object-fit: cover;
+            outline: 1px solid var(--image-outline);
+            outline-offset: -1px;
+        }
+
+        .portal-meta {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0 0.25rem 0.25rem;
+            min-width: 0;
+        }
+
+        .portal-copy {
+            min-width: 0;
+        }
+
+        .portal-heading-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-block-end: 0.25rem;
+        }
+
+        .portal-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.1875rem;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: var(--ink-primary);
+        }
+
         .portal-tag {
-            top: -2px !important; right: auto !important; left: 4px;
-            transform: none !important; background: rgba(10,10,14,.7) !important; color: #fff !important;
-            border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .62rem !important; font-weight: 600 !important;
-            padding: 3px 9px !important; border-radius: 999px !important; box-shadow: none !important;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.125rem 0.5rem;
+            border-radius: var(--radius-pill);
+            background-color: var(--accent-tint);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-hover);
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.3;
+            white-space: nowrap;
         }
-        .glass-label { width: 100% !important; padding: .8rem 1rem !important; border-radius: 20px !important; }
-        .glass-label h2 { font-size: 1.15rem !important; }
-        .glass-label p { font-size: .65rem !important; letter-spacing: .08em; }
-        .portal-group:hover .glass-label { transform: none !important; }
-        #dream-button-container { grid-column: 1 / -1; padding: 0 !important; }
-        @media (min-width: 769px) {
-            #auth-container { position: fixed; top: 1.5rem; right: 1.5rem; }
-            #edit-fab-container { position: fixed; bottom: 1.5rem; right: 1.5rem; }
+
+        .portal-desc {
+            margin: 0;
+            font-size: 0.9375rem;
+            line-height: 1.45;
+            color: var(--ink-secondary);
+            text-wrap: pretty;
         }
-        @media (max-width: 768px) {
-            main { padding-top: 6.5rem !important; padding-bottom: 7rem !important; }
-            #horizontal-track { grid-template-columns: repeat(2, 1fr); gap: 2rem .9rem; }
-            #horizontal-track > :first-child { justify-self: stretch; }
-            .title-glass { max-width: none; padding: 1.25rem 1.5rem !important; }
-            .portal-wrapper { width: min(150px, 100%) !important; }
-            .glass-label { padding: .65rem .6rem !important; }
-            .glass-label h2 { font-size: 1rem !important; }
-            .glass-label p { font-size: .58rem !important; }
+
+        .portal-arrow {
+            flex-shrink: 0;
+            color: var(--ink-muted);
+            margin-top: 0.125rem;
+            transition: transform var(--dur-fast) var(--ease-out),
+                        color var(--dur-fast) var(--ease-out);
+        }
+
+        .portal-opening {
+            animation: openPortal 420ms var(--ease-out) forwards;
+        }
+
+        @keyframes openPortal {
+            from {
+                transform: scale(1);
+                opacity: 1;
+            }
+            to {
+                transform: scale(1.12);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        .site-footer {
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid var(--border-subtle);
+            padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+            background-color: var(--bg-chrome);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--ink-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .footer-link {
+            color: var(--ink-secondary);
+            text-decoration: none;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            transition: color var(--dur-fast) var(--ease-out);
+        }
+
+        @media (hover: hover) {
+            .footer-link:hover {
+                color: var(--ink-primary);
+            }
+        }
+
+        /* Floating utility dock (Bottom Right) */
+        #edit-fab-container {
+            position: fixed;
+            bottom: calc(1.25rem + env(safe-area-inset-bottom));
+            inset-inline-end: 1.25rem;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dock-btn {
+            background-color: var(--bg-surface-elevated);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-panel);
+        }
+
+        /* Optics Lab Panel */
+        #controls-panel {
+            position: fixed;
+            top: calc(var(--header-height) + 1rem);
+            inset-inline-start: 1.25rem;
+            z-index: 70;
+            width: min(320px, calc(100% - 2.5rem));
+            max-height: calc(100dvh - var(--header-height) - 2.5rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 1.25rem;
+            border-radius: var(--radius-panel);
+            background-color: var(--bg-surface-elevated);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-panel);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-block-end: 1rem;
+        }
+
+        .panel-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.0625rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .controls-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .control-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .control-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--ink-secondary);
+        }
+
+        .control-value {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.8125rem;
+            color: var(--ink-primary);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 28px;
+            background: transparent;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-track);
+            border-radius: var(--radius-pill);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: var(--ink-primary);
+            margin-top: -7px;
+            border: 2px solid var(--bg-canvas);
+        }
+
+        input[type="range"]::-moz-range-track {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-track);
+            border-radius: var(--radius-pill);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: var(--ink-primary);
+            border: 2px solid var(--bg-canvas);
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-block-start: 0.75rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.875rem;
+            color: var(--ink-primary);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 44px;
+            height: 26px;
+            cursor: pointer;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 44px;
+            height: 26px;
+            margin: 0;
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+        }
+
+        .switch-track {
+            width: 44px;
+            height: 24px;
+            border-radius: var(--radius-pill);
+            background-color: var(--bg-track);
+            position: relative;
+            pointer-events: none;
+            transition: background-color var(--dur-fast) var(--ease-out);
+        }
+
+        .switch-track::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: var(--ink-primary);
+            transition: transform var(--dur-fast) var(--ease-out);
+        }
+
+        .switch input:checked + .switch-track {
+            background-color: var(--success-solid);
+        }
+
+        .switch input:checked + .switch-track::after {
+            transform: translateX(20px);
+        }
+
+        .switch input:focus-visible + .switch-track {
+            outline: 2px solid var(--accent-solid);
+            outline-offset: 3px;
+        }
+
+        /* Dream Modal */
+        .dream-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background-color: var(--bg-overlay);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .dream-modal-content {
+            position: relative;
+            width: min(460px, 100%);
+            max-height: calc(100dvh - 2.5rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 1.5rem;
+            border-radius: var(--radius-panel);
+            background-color: var(--bg-surface-solid);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-panel);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-block-end: 0.75rem;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.375rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: var(--ink-primary);
+        }
+
+        .modal-desc {
+            margin: 0 0 1rem 0;
+            font-size: 0.9375rem;
+            color: var(--ink-secondary);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            margin-block-end: 0.5rem;
+        }
+
+        .field-textarea {
+            width: 100%;
+            min-height: 96px;
+            padding: 0.75rem 0.875rem;
+            border-radius: var(--radius-control);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .field-textarea::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .field-error {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.875rem;
+            color: var(--danger-ink);
+        }
+
+        .modal-submit {
+            width: 100%;
+            margin-block-start: 1rem;
+        }
+
+        .dream-result-title {
+            margin: 0.25rem 0 0.375rem 0;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-hover);
+        }
+
+        .dream-result-tagline {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.9375rem;
+            color: var(--ink-primary);
+        }
+
+        .dream-result-desc {
+            margin: 0 0 1.25rem 0;
+            font-size: 0.9375rem;
+            color: var(--ink-secondary);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive breakpoints driven by content */
+        @media (max-width: 960px) {
+            #horizontal-track {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            #horizontal-track {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1rem;
+            }
+            .user-meta {
+                display: none;
+            }
+            .dock-label-optional {
+                display: none;
+            }
+            .hero-actions {
+                width: 100%;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+            .portal-group,
+            .portal-content,
+            .portal-arrow {
+                transition-property: opacity, background-color, border-color, color;
+            }
+            .portal-group:hover {
+                transform: none;
+            }
+            .portal-group:hover .portal-content,
+            .portal-group:hover .portal-arrow {
+                transform: none;
+            }
         }
     </style>
 </head>
 <body>
-    
-    <!-- Background Layer (Locked) -->
-    <div class="background-layer" id="bg-layer">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- Background Layer -->
+    <div class="background-layer" id="bg-layer" aria-hidden="true">
         <div id="procedural-bg"></div>
     </div>
 
-    <!-- CONTROLS PANEL (Top Left) -->
-    <div id="controls-panel" class="glass-panel rounded-2xl p-5 w-full max-w-xs z-50 transition-all hover:bg-black/60 duration-300 hidden">
-        <div class="flex items-center justify-between mb-3">
-            <h1 class="text-white text-lg font-semibold tracking-tight">Optics Lab</h1>
-            <button id="close-controls" class="text-white/50 hover:text-white"><span class="material-symbols-outlined">close</span></button>
-        </div>
-        
-        <div class="space-y-4">
-            <!-- Viscosity -->
-            <div class="flex flex-col gap-1">
-                <div class="flex justify-between text-xs text-white/80 font-medium">
-                    <span>Viscosity</span><span id="warpVal">26%</span>
-                </div>
-                <input type="range" min="0" max="100" value="26" class="w-full" id="warpSlider">
-            </div>
-            <!-- Refraction -->
-             <div class="flex flex-col gap-1">
-                <div class="flex justify-between text-xs text-white/80 font-medium">
-                    <span>Refraction</span><span id="refractVal">1.11</span>
-                </div>
-                <input type="range" min="100" max="200" value="111" class="w-full" id="refractSlider">
-            </div>
-            <!-- Bg Distance -->
-            <div class="flex flex-col gap-1">
-                <div class="flex justify-between text-xs text-white/80 font-medium">
-                    <span>Bg Distance</span><span id="distVal">0.5</span>
-                </div>
-                <input type="range" min="1" max="50" value="5" class="w-full" id="distSlider">
-            </div>
-            <!-- Aberration -->
-            <div class="flex flex-col gap-1">
-                <div class="flex justify-between text-xs text-white/80 font-medium">
-                    <span>Aberration</span><span id="aberrationVal">0.0015</span>
-                </div>
-                <input type="range" min="0" max="100" value="15" class="w-full" id="aberrationSlider">
-            </div>
-            <!-- Blur -->
-            <div class="flex flex-col gap-1">
-                <div class="flex justify-between text-xs text-white/80 font-medium">
-                    <span>Blur Strength</span><span id="blurVal">0.5</span>
-                </div>
-                <input type="range" min="0" max="100" value="50" class="w-full" id="blurSlider">
-            </div>
-            <!-- Flip -->
-            <div class="flex items-center justify-between border-t border-white/10 pt-2">
-                <span class="text-xs text-white font-medium">Real Image (Flip)</span>
-                <div class="relative inline-block w-10 mr-2 align-middle select-none">
-                    <input type="checkbox" id="flipToggle" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer" checked/>
-                    <label for="flipToggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer"></label>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="https://d-verse.in/" class="brand-mark" aria-label="D'Verse home">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>D'Verse</span>
+            </a>
 
-    <!-- Auth Container (Top Right) -->
-    <div id="auth-container" class="z-50 flex flex-col items-end">
-        <a id="sign-in-link" href="#" onclick="handleLoginClick(event)" class="glass-pill-btn text-white font-bold py-2.5 px-6 rounded-full text-sm tracking-wide hidden">
-            Sign In
-        </a>
-        <div id="user-profile" class="hidden glass-pill-btn text-white py-2 px-4 rounded-full flex items-center gap-3">
-            <img id="user-avatar" src="" alt="User Avatar" class="w-8 h-8 rounded-full border border-gray-400">
-            <div class="text-right hidden md:block">
-                <p id="user-name" class="font-semibold text-sm"></p>
-                <p id="user-credits" class="text-xs text-gray-300"></p>
-            </div>
-            <button id="logout-btn" class="text-red-400 hover:text-red-300 transition text-xs ml-1 font-bold uppercase">LOGOUT</button>
-        </div>
-    </div>
+            <div class="header-actions">
+                <div id="auth-container">
+                    <button id="sign-in-link" type="button" onclick="handleLoginClick(event)" class="btn btn-primary hidden">
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                            <path d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.47-1.72 4.3-5.27 4.3-3.17 0-5.76-2.63-5.76-5.88s2.59-5.88 5.76-5.88c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.1 14.69 3.2 12.17 3.2 7.21 3.2 3.2 7.21 3.2 12.5s4.01 9.3 8.97 9.3c5.18 0 8.62-3.64 8.62-8.77 0-.59-.06-1.04-.14-1.93z"/>
+                        </svg>
+                        <span>Sign in with Google</span>
+                    </button>
 
-    <!-- Edit FAB (Bottom Right) -->
+                    <div id="user-profile" class="user-profile hidden">
+                        <img id="user-avatar" src="" alt="" class="user-avatar">
+                        <div class="user-meta">
+                            <p id="user-name" class="user-name"></p>
+                            <p id="user-credits" class="user-email"></p>
+                        </div>
+                        <button id="logout-btn" type="button" class="logout-btn">Sign out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Optics Lab Panel -->
+    <aside id="controls-panel" class="hidden" aria-label="Optics Lab controls">
+        <div class="panel-header">
+            <h2 class="panel-title">Optics Lab</h2>
+            <button id="close-controls" type="button" class="btn btn-ghost btn-icon" aria-label="Close Optics Lab">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="controls-list">
+            <div class="control-row">
+                <div class="control-meta">
+                    <label for="warpSlider">Viscosity</label>
+                    <span id="warpVal" class="control-value">26%</span>
+                </div>
+                <input type="range" min="0" max="100" value="26" id="warpSlider">
+            </div>
+
+            <div class="control-row">
+                <div class="control-meta">
+                    <label for="refractSlider">Refraction</label>
+                    <span id="refractVal" class="control-value">1.11</span>
+                </div>
+                <input type="range" min="100" max="200" value="111" id="refractSlider">
+            </div>
+
+            <div class="control-row">
+                <div class="control-meta">
+                    <label for="distSlider">Background distance</label>
+                    <span id="distVal" class="control-value">0.5</span>
+                </div>
+                <input type="range" min="1" max="50" value="5" id="distSlider">
+            </div>
+
+            <div class="control-row">
+                <div class="control-meta">
+                    <label for="aberrationSlider">Aberration</label>
+                    <span id="aberrationVal" class="control-value">0.0015</span>
+                </div>
+                <input type="range" min="0" max="100" value="15" id="aberrationSlider">
+            </div>
+
+            <div class="control-row">
+                <div class="control-meta">
+                    <label for="blurSlider">Blur strength</label>
+                    <span id="blurVal" class="control-value">0.5</span>
+                </div>
+                <input type="range" min="0" max="100" value="50" id="blurSlider">
+            </div>
+
+            <div class="toggle-row">
+                <label for="flipToggle">Invert refracted image</label>
+                <span class="switch">
+                    <input type="checkbox" id="flipToggle" checked>
+                    <span class="switch-track" aria-hidden="true"></span>
+                </span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <div class="container">
+            <section class="hero" aria-labelledby="hero-heading">
+                <div class="title-glass">
+                    <h1 id="hero-heading" class="hero-title">D'Verse</h1>
+                    <p class="hero-subtitle">Music, AI, games, films, and interactive labs—connected under one account by Dhairya Shah.</p>
+                </div>
+
+                <div id="dream-button-container" class="hero-actions">
+                    <button id="dream-portal-btn" type="button" class="btn btn-with-icon hidden">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        <span>Dream a portal</span>
+                    </button>
+                </div>
+            </section>
+
+            <section aria-label="D'Verse apps">
+                <div id="horizontal-track">
+                    <!-- 1. D'Tunes -->
+                    <a href="https://tunes.d-verse.in" data-url="https://tunes.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.16, 0.72, 0.94" data-seed="654" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <img src="DTunes.svg" alt="" width="64" height="64">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">D'Tunes</h2>
+                                    <span class="portal-tag">Music</span>
+                                </div>
+                                <p class="portal-desc">Stream music, playlists, and audio.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 2. D'Quest -->
+                    <a href="https://quest.d-verse.in" data-url="https://quest.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.24, 0.76, 0.88" data-seed="789" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <img src="D-Quest.svg" alt="" width="64" height="64">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">D'Quest</h2>
+                                    <span class="portal-tag">New</span>
+                                </div>
+                                <p class="portal-desc">Create and play interactive quests.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 3. D'Ai -->
+                    <a href="https://ai.d-verse.in" data-url="https://ai.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.22, 0.68, 0.96" data-seed="512" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <img src="D_Ai_Logo.ico" alt="" width="64" height="64">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">D'Ai</h2>
+                                    <span class="portal-tag">Updated</span>
+                                </div>
+                                <p class="portal-desc">Fast AI chat and creative workflows.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 4. D'Apps -->
+                    <a href="https://apps.d-verse.in" data-url="https://apps.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.62, 0.84, 0.45" data-seed="991" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="4" y="4" width="6" height="6" rx="1.5"/>
+                                        <rect x="14" y="4" width="6" height="6" rx="1.5"/>
+                                        <rect x="4" y="14" width="6" height="6" rx="1.5"/>
+                                        <rect x="14" y="14" width="6" height="6" rx="1.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">D'Apps</h2>
+                                    <span class="portal-tag">Tools</span>
+                                </div>
+                                <p class="portal-desc">Small web apps and everyday utilities.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 5. D'Films -->
+                    <a href="https://films.d-verse.in" data-url="https://films.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.18, 0.78, 0.88" data-seed="123" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <img src="assets/D'Films%20Logo.png" alt="" width="64" height="64" class="portal-logo-photo">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">D'Films</h2>
+                                </div>
+                                <p class="portal-desc">Original short films and visual stories.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 6. MathLab -->
+                    <a href="https://maths.d-verse.in" data-url="https://maths.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.92, 0.66, 0.22" data-seed="246" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">MathLab</h2>
+                                </div>
+                                <p class="portal-desc">Solve equations and visualize graphs.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 7. ScienceLab -->
+                    <a href="https://science.d-verse.in" data-url="https://science.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.88, 0.62, 0.24" data-seed="369" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">ScienceLab</h2>
+                                </div>
+                                <p class="portal-desc">Reflection and refraction experiments.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 8. WebBoard -->
+                    <a href="https://webboard.d-verse.in" data-url="https://webboard.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.34, 0.78, 0.72" data-seed="456" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <img src="https://raw.githubusercontent.com/Dcode9/whiteboard/dfcc6b7600fe1bf56dd763ea9715e9ad5363c227/WebBoard.png" alt="" width="64" height="64">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">WebBoard</h2>
+                                    <span class="portal-tag">Updated</span>
+                                </div>
+                                <p class="portal-desc">Real-time collaborative whiteboard.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- 9. D'Games -->
+                    <a href="https://games.d-verse.in" data-url="https://games.d-verse.in" class="portal-group">
+                        <div class="portal-visual">
+                            <div class="portal-wrapper">
+                                <canvas class="portal-canvas" data-color="0.92, 0.36, 0.44" data-seed="321" aria-hidden="true"></canvas>
+                                <div class="portal-content">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M9 10.5v3m-1.5-1.5h3"/>
+                                        <circle cx="14.5" cy="10" r="0.5" fill="currentColor"/>
+                                        <circle cx="16.5" cy="12" r="0.5" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portal-meta">
+                            <div class="portal-copy">
+                                <div class="portal-heading-row">
+                                    <h2 class="portal-title">D'Games</h2>
+                                </div>
+                                <p class="portal-desc">Playable browser games built for the web.</p>
+                            </div>
+                            <svg class="portal-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Utility Dock (Bottom Right) -->
     <div id="edit-fab-container">
-        <label class="glass-pill-btn flex items-center gap-3 px-6 py-3 rounded-full cursor-pointer hover:bg-white/10 transition-all active:scale-95 group">
-            <span class="material-symbols-outlined text-xl text-white group-hover:text-[var(--accent-cyan)] transition-colors">edit</span>
-            <span class="text-sm font-bold tracking-wide text-white uppercase">Edit Theme</span>
-            <input type="file" id="bgInput" accept="image/*" class="hidden">
+        <button id="open-optics-btn" type="button" class="btn btn-with-icon dock-btn" aria-controls="controls-panel" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>
+            </svg>
+            <span class="dock-label-optional">Optics</span>
+        </button>
+
+        <label for="bgInput" class="btn btn-with-icon dock-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+            <span>Change background</span>
+            <input type="file" id="bgInput" accept="image/*" class="sr-only">
         </label>
     </div>
 
-    <!-- Main Track -->
-    <main>
-        <div id="horizontal-track">
-            
-            <!-- Title -->
-            <div class="text-center md:text-left md:pr-12 shrink-0 flex justify-center md:block">
-                <div class="title-glass">
-                    <h1 class="text-5xl md:text-8xl font-extrabold mb-2 drop-shadow-2xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">D'Verse</h1>
-                    <p class="text-lg md:text-xl text-gray-300 font-medium tracking-wide">Your portal to the D'Universe.</p>
-                </div>
-            </div>
-
-            <!-- 1. D'Tunes -->
-            <div data-url="https://tunes.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <div class="portal-tag bg-[var(--accent-cyan)]">Music</div>
-                    <canvas class="portal-canvas" data-color="0.12, 0.74, 0.96" data-seed="654"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <img src="DTunes.svg" alt="D'Tunes Logo" class="w-28 h-28 md:w-32 md:h-32 object-contain drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]">
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">D'Tunes</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Stream Music & Audio</p>
-                </div>
-            </div>
-
-            <!-- 2. D'Quest -->
-            <div data-url="https://quest.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <div class="portal-tag bg-[var(--accent-cyan)]">New</div>
-                    <canvas class="portal-canvas" data-color="0.41, 0.51, 0.98" data-seed="789"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <img src="https://raw.githubusercontent.com/Dcode9/D-verse/refs/heads/main/D-Quest.svg" alt="D'Quest Logo" class="w-24 h-24 object-contain drop-shadow-[0_0_15px_rgb(216,207,176)]">
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">D'Quest</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Create and Play</p>
-                </div>
-            </div>
-
-            <!-- 3. D'Ai -->
-            <div data-url="https://ai.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <div class="portal-tag bg-[var(--accent-cyan)]">Updated</div>
-                    <canvas class="portal-canvas" data-color="0.41, 0.51, 0.98" data-seed="789"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <img src="https://raw.githubusercontent.com/Dcode9/D-verse/4c07428cda7ce4bd9549aeeeb4b6fd0c95a7cc1c/D_Ai_Logo.ico" alt="D'Ai Logo" class="w-24 h-24 object-contain drop-shadow-[0_0_15px_rgba(106,130,251,0.8)]">
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">D'Ai</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Intelligent Chat</p>
-                </div>
-            </div>
-
-            <!-- 4. D'Apps (Small Apps & Tools) -->
-            <div data-url="https://apps.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <div class="portal-tag bg-[var(--accent-cyan)]">Small Apps</div>
-                    <canvas class="portal-canvas" data-color="0.83, 0.94, 0.47" data-seed="991"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <svg class="w-24 h-24 text-white drop-shadow-[0_0_15px_rgba(212,239,120,0.8)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">D'Apps</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Small Apps & Tools</p>
-                </div>
-            </div>
-
-            <!-- 5. D'Films -->
-            <div data-url="https://films.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <canvas class="portal-canvas" data-color="0.13, 0.82, 0.93" data-seed="123"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <img src="https://raw.githubusercontent.com/Dcode9/D-verse/21929090af8fff20966a666b29b39590054b157b/assets/D'Films%20Logo.png" alt="D'Films Logo" class="w-24 h-24 object-cover rounded-full drop-shadow-[0_0_15px_rgba(34,211,238,0.8)]">
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">D'Films</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Stream & Watch</p>
-                </div>
-            </div>
-
-            <!-- 3. MathLab (NEW) -->
-            <div data-url="https://maths.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <canvas class="portal-canvas" data-color="1.0, 0.65, 0.0" data-seed="246"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <svg class="w-24 h-24 text-white drop-shadow-[0_0_15px_rgba(245,158,11,0.8)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">MathLab</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Solve &amp; Visualize</p>
-                </div>
-            </div>
-
-            <!-- 3.5. ScienceLab (NEW) -->
-            <div data-url="https://science.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <canvas class="portal-canvas" data-color="1.0, 0.65, 0.0" data-seed="246"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <svg class="w-24 h-24 text-white drop-shadow-[0_0_15px_rgba(245,158,11,0.8)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">ScienceLab</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Reflection and Refraction</p>
-                </div>
-            </div>
-            
-            <!-- 4. WebBoard -->
-            <div data-url="https://webboard.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <div class="portal-tag bg-[var(--accent-purple)]">Updated</div>
-                    <canvas class="portal-canvas" data-color="0.62, 0.47, 0.91" data-seed="456"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <img src="https://raw.githubusercontent.com/Dcode9/whiteboard/dfcc6b7600fe1bf56dd763ea9715e9ad5363c227/WebBoard.png" alt="WebBoard Logo" class="w-24 h-24 object-contain drop-shadow-[0_0_15px_rgba(159,122,234,0.8)]">
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">WebBoard</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Collaboration</p>
-                </div>
-            </div>
-            
-            <!-- 5. D'Games -->
-            <div data-url="https://games.d-verse.in" class="portal-group">
-                <div class="portal-wrapper group">
-                    <canvas class="portal-canvas" data-color="1.0, 0.25, 0.42" data-seed="321"></canvas>
-                    <div class="portal-content transition-transform duration-300 group-hover:scale-110">
-                        <svg class="w-24 h-24 text-white drop-shadow-[0_0_15px_rgba(255,65,108,0.8)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 10.5v3m-1.5-1.5h3" /><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 10a.5.5 0 11-1 0 .5.5 0 011 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a.5.5 0 11-1 0 .5.5 0 011 0z" /></svg>
-                    </div>
-                </div>
-                <div class="glass-label">
-                    <h2 class="text-2xl font-bold text-white">D'Games</h2>
-                    <p class="text-gray-300 text-xs uppercase tracking-wider mt-1">Play</p>
-                </div>
-            </div>
-
-             <!-- Dream Button -->
-            <div id="dream-button-container" class="shrink-0 pl-4">
-                <button id="dream-portal-btn" class="glass-pill-btn text-white font-semibold py-4 px-8 rounded-full hover:bg-white/20 transition-transform hover:scale-105 active:scale-95 border-accent-blue hidden">
-                    ✨ Dream a Portal
-                </button>
-            </div>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>D'Verse by Dhairya Shah</span>
+            <nav class="footer-links" aria-label="Secondary links">
+                <a href="2026/" class="footer-link">2025 Year in Review</a>
+            </nav>
         </div>
-    </main>
-    
-    <!-- Gemini Dream Modal -->
-    <div id="dream-modal-overlay" class="fixed inset-0 flex items-center justify-center p-4 dream-modal-overlay hidden">
-        <div id="dream-modal-content" class="dream-modal-content rounded-2xl shadow-2xl p-6 w-full max-w-md relative">
-            <button id="close-dream-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white p-2">
-                <span class="material-symbols-outlined">close</span>
-            </button>
-            <h2 class="text-2xl font-bold mb-4 text-white">Dream a New Portal</h2>
-            <div id="dream-form">
-                <p class="text-gray-400 mb-4">Describe an idea for a new D'Verse portal. What would it do?</p>
-                <textarea id="dream-input" rows="3" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2 text-white focus:ring-2 focus:ring-accent-blue focus:outline-none" placeholder="e.g., A portal to create AI-generated music..."></textarea>
-                <button id="generate-dream-btn" class="w-full mt-4 bg-accent-blue text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition active:scale-95">
-                    Generate Idea
+    </footer>
+
+    <!-- Dream Portal Modal -->
+    <div id="dream-modal-overlay" class="dream-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dream-modal-title">
+        <div id="dream-modal-content" class="dream-modal-content">
+            <div class="modal-header">
+                <h2 id="dream-modal-title" class="modal-title">Dream a new portal</h2>
+                <button id="close-dream-modal" type="button" class="btn btn-ghost btn-icon" aria-label="Close dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
                 </button>
             </div>
-            <div id="dream-results" class="hidden overflow-y-auto max-h-[60vh]"></div>
-             <div id="dream-loading" class="hidden text-center py-8">
-                <p class="text-gray-400 animate-pulse">Dreaming up your idea...</p>
+
+            <div id="dream-form">
+                <p class="modal-desc">Describe an idea for a new D'Verse app and what it should help people do.</p>
+                <label for="dream-input" class="field-label">Portal concept</label>
+                <textarea id="dream-input" rows="3" class="field-textarea" placeholder="Example: A browser synth for sketching chord progressions"></textarea>
+                <p id="dream-error" class="field-error hidden" role="alert"></p>
+                <button id="generate-dream-btn" type="button" class="btn btn-primary modal-submit">
+                    Save concept
+                </button>
+            </div>
+
+            <div id="dream-results" class="hidden" role="status" aria-live="polite"></div>
+
+            <div id="dream-loading" class="hidden" role="status" aria-live="polite">
+                <p class="modal-desc">Preparing your concept…</p>
             </div>
         </div>
     </div>
-    
+
     <!-- WEBGL SHADERS -->
     <script id="vs" type="x-shader/x-vertex">
         #version 300 es
@@ -532,23 +1441,22 @@
     <script id="fs" type="x-shader/x-fragment">
         #version 300 es
         precision highp float;
-        
+
         uniform vec2 uResolution;
         uniform float uTime;
         uniform vec3 uBaseColor;
-        uniform float uSeed; // Unique morph seed
-        
-        // Physics Uniforms
+        uniform float uSeed;
+
         uniform float uWarp;
         uniform float uIOR;
-        uniform float uBgDist; 
+        uniform float uBgDist;
         uniform float uAberration;
         uniform float uBlurStrength;
         uniform bool uFlip;
-        
+
         uniform sampler2D uBgTexture;
         uniform bool uHasTexture;
-        uniform vec2 uScreenRes; 
+        uniform vec2 uScreenRes;
         uniform vec2 uCanvasOffset;
 
         out vec4 fragColor;
@@ -567,11 +1475,8 @@
 
         float map(vec3 p) {
             float d = length(p) - 1.2;
-            
-            // Unique Morphing based on uSeed
             float t = uTime * 0.8 + uSeed * 10.0;
             float morph = sin(p.x * 2.0 + t) * sin(p.y * 2.5 + t * 1.2) * sin(p.z * 2.0 + t * 0.7);
-            
             d += morph * 0.4 * uWarp;
             float bubbles = noise(p * 4.0 + uTime + uSeed);
             d += bubbles * 0.05 * uWarp;
@@ -591,11 +1496,10 @@
 
         vec3 getProceduralBg(vec2 uv) {
             float t = uTime * 0.2;
-            vec3 col = vec3(0.05, 0.05, 0.1); 
-            // Simple blobs for default
-            vec2 pos1 = vec2(sin(t)*0.4, cos(t*0.7)*0.3);
+            vec3 col = vec3(0.04, 0.05, 0.08);
+            vec2 pos1 = vec2(sin(t) * 0.4, cos(t * 0.7) * 0.3);
             float d1 = length(uv - 0.5 - pos1);
-            col += vec3(0.0, 0.6, 1.0) * (1.0 / (d1 * 10.0 + 0.5)) * 0.4;
+            col += vec3(0.12, 0.58, 0.82) * (1.0 / (d1 * 10.0 + 0.5)) * 0.35;
             col = mix(col, col * 0.5, uv.y);
             return clamp(col, 0.0, 1.0);
         }
@@ -605,8 +1509,6 @@
                 vec2 screenUV = (uCanvasOffset + gl_FragCoord.xy) / uScreenRes;
                 vec2 baseUV = gl_FragCoord.xy / uResolution.xy;
                 vec2 offset = uv - baseUV;
-                
-                // Use Texture LOD for Blur (Efficient)
                 return textureLod(uBgTexture, screenUV + offset, uBlurStrength * 5.0).rgb;
             } else {
                 return getProceduralBg(uv);
@@ -622,25 +1524,25 @@
             float t = 0.0;
             float d = 0.0;
             bool hit = false;
-            
-            for(int i = 0; i < 50; i++) {
+
+            for (int i = 0; i < 48; i++) {
                 vec3 p = ro + t * rd;
                 d = map(p);
-                if(d < 0.001) { hit = true; break; }
-                if(t > 10.0) break;
+                if (d < 0.001) { hit = true; break; }
+                if (t > 10.0) break;
                 t += d;
             }
 
-            if(hit) {
+            if (hit) {
                 vec3 p = ro + t * rd;
                 vec3 n = getNormal(p);
-                
-                vec3 refrVec = refract(rd, n, 1.0 / uIOR);
-                if (uFlip) refrVec.xy *= -1.0; 
 
-                vec2 refrOffset = refrVec.xy * uBgDist; 
+                vec3 refrVec = refract(rd, n, 1.0 / uIOR);
+                if (uFlip) refrVec.xy *= -1.0;
+
+                vec2 refrOffset = refrVec.xy * uBgDist;
                 vec2 projUV = texUV + refrOffset;
-                
+
                 float aberration = uAberration;
                 float r = getBackgroundSample(projUV + aberration).r;
                 float g = getBackgroundSample(projUV).g;
@@ -648,17 +1550,13 @@
                 vec3 refractedColor = vec3(r, g, b);
 
                 float thickness = 1.0 - (n.z * 0.5 + 0.5);
-                refractedColor *= mix(vec3(1.0), uBaseColor + 0.2, thickness * 2.0);
+                refractedColor *= mix(vec3(1.0), uBaseColor + 0.18, thickness * 1.6);
 
                 float fresnel = pow(1.0 + dot(rd, n), 3.0);
-                vec3 rimColor = uBaseColor * fresnel * 2.5;
+                vec3 rimColor = uBaseColor * fresnel * 1.9;
 
-                vec3 irid = 0.5 + 0.5 * cos(uTime * 0.5 + n.y * 3.0 + vec3(0, 2, 4));
-
-                vec3 col = mix(refractedColor, irid, fresnel * 0.2);
-                col += rimColor * 0.8;
-                
-                fragColor = vec4(col, 1.0); 
+                vec3 col = refractedColor + rimColor * 0.72;
+                fragColor = vec4(col, 1.0);
             } else {
                 discard;
             }
@@ -779,19 +1677,18 @@
 
         captureDverseReturnUrl();
 
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
         const state = {
             warp: 0.26,
             ior: 1.11,
             bgDist: 0.5,
             aberration: 0.0015,
             blur: 0.5,
-            flip: true, // Real image by default
-            bgTexture: null,
+            flip: true,
+            bgImage: null,
             hasTexture: false
         };
-        
-        // Placeholder until you upload your galaxy image
-        const defaultBg = "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2048&auto=format&fit=crop";
 
         class PortalSphere {
             constructor(canvas) {
@@ -799,9 +1696,12 @@
                 this.gl = canvas.getContext('webgl2', { alpha: true, antialias: true });
                 if (!this.gl) return;
 
-                const colorStr = canvas.dataset.color || "1.0, 1.0, 1.0";
+                const colorStr = canvas.dataset.color || '0.22, 0.74, 0.97';
                 this.baseColor = colorStr.split(',').map(Number);
-                this.seed = parseFloat(canvas.dataset.seed || "0");
+                this.seed = parseFloat(canvas.dataset.seed || '0');
+                this.bgTexture = null;
+                this.currentImg = null;
+                this.hasDrawnStatic = false;
 
                 this.init();
             }
@@ -813,36 +1713,33 @@
                 if (!vs || !fs) return;
 
                 this.program = this.createProgram(vs, fs);
-                
                 const positionBuffer = gl.createBuffer();
                 gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
-                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,1, 1,1, -1,-1, 1,-1]), gl.STATIC_DRAW);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, 1, 1, 1, -1, -1, 1, -1]), gl.STATIC_DRAW);
 
                 this.locs = {
                     res: gl.getUniformLocation(this.program, 'uResolution'),
                     time: gl.getUniformLocation(this.program, 'uTime'),
                     baseColor: gl.getUniformLocation(this.program, 'uBaseColor'),
                     seed: gl.getUniformLocation(this.program, 'uSeed'),
-                    
                     warp: gl.getUniformLocation(this.program, 'uWarp'),
                     ior: gl.getUniformLocation(this.program, 'uIOR'),
                     bgDist: gl.getUniformLocation(this.program, 'uBgDist'),
                     aberration: gl.getUniformLocation(this.program, 'uAberration'),
                     blur: gl.getUniformLocation(this.program, 'uBlurStrength'),
                     flip: gl.getUniformLocation(this.program, 'uFlip'),
-
                     bgTex: gl.getUniformLocation(this.program, 'uBgTexture'),
                     hasTex: gl.getUniformLocation(this.program, 'uHasTexture'),
                     screenRes: gl.getUniformLocation(this.program, 'uScreenRes'),
-                    canvasOffset: gl.getUniformLocation(this.program, 'uCanvasOffset'),
+                    canvasOffset: gl.getUniformLocation(this.program, 'uCanvasOffset')
                 };
 
                 this.vao = gl.createVertexArray();
                 gl.bindVertexArray(this.vao);
                 gl.enableVertexAttribArray(gl.getAttribLocation(this.program, 'aVertexPosition'));
                 gl.vertexAttribPointer(gl.getAttribLocation(this.program, 'aVertexPosition'), 2, gl.FLOAT, false, 0, 0);
-                
-                requestAnimationFrame(this.render.bind(this));
+
+                this.draw(0);
             }
 
             createShader(type, source) {
@@ -860,31 +1757,49 @@
                 return p;
             }
 
-            render(time) {
+            updateTexture(img) {
+                if (!this.gl || !img) return;
+                const gl = this.gl;
+                if (!this.bgTexture) {
+                    this.bgTexture = gl.createTexture();
+                }
+                gl.bindTexture(gl.TEXTURE_2D, this.bgTexture);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+                gl.generateMipmap(gl.TEXTURE_2D);
+                this.currentImg = img;
+                this.hasDrawnStatic = false;
+            }
+
+            draw(timeMs) {
+                if (!this.gl || !this.program) return;
                 const gl = this.gl;
                 const rect = this.canvas.getBoundingClientRect();
-                
-                // Resize
-                const dpr = Math.min(window.devicePixelRatio, 1.5);
-                if (this.canvas.width !== this.canvas.clientWidth * dpr || this.canvas.height !== this.canvas.clientHeight * dpr) {
-                    this.canvas.width = this.canvas.clientWidth * dpr;
-                    this.canvas.height = this.canvas.clientHeight * dpr;
-                    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+                if (rect.width === 0 || rect.height === 0) return;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                const targetW = Math.round(rect.width * dpr);
+                const targetH = Math.round(rect.height * dpr);
+                if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
+                    this.canvas.width = targetW;
+                    this.canvas.height = targetH;
+                    gl.viewport(0, 0, targetW, targetH);
                 }
 
-                if (rect.bottom < 0 || rect.top > window.innerHeight) {
-                    requestAnimationFrame(this.render.bind(this));
-                    return;
-                }
+                if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
                 gl.useProgram(this.program);
                 gl.bindVertexArray(this.vao);
 
+                const effectiveTime = prefersReducedMotion.matches ? 0 : timeMs * 0.001;
                 gl.uniform2f(this.locs.res, this.canvas.width, this.canvas.height);
-                gl.uniform1f(this.locs.time, time * 0.001);
+                gl.uniform1f(this.locs.time, effectiveTime);
                 gl.uniform3fv(this.locs.baseColor, this.baseColor);
                 gl.uniform1f(this.locs.seed, this.seed);
-                
+
                 gl.uniform1f(this.locs.warp, state.warp);
                 gl.uniform1f(this.locs.ior, state.ior);
                 gl.uniform1f(this.locs.bgDist, state.bgDist);
@@ -892,58 +1807,67 @@
                 gl.uniform1f(this.locs.blur, state.blur);
                 gl.uniform1i(this.locs.flip, state.flip ? 1 : 0);
 
-                gl.uniform1i(this.locs.hasTex, state.hasTexture ? 1 : 0);
+                gl.uniform1i(this.locs.hasTex, state.hasTexture && this.bgTexture ? 1 : 0);
                 gl.uniform2f(this.locs.screenRes, window.innerWidth, window.innerHeight);
-                gl.uniform2f(this.locs.canvasOffset, rect.left, window.innerHeight - rect.bottom); 
+                gl.uniform2f(this.locs.canvasOffset, rect.left, window.innerHeight - rect.bottom);
 
-                if (state.hasTexture && state.bgTexture) {
+                if (state.hasTexture && this.bgTexture) {
                     gl.activeTexture(gl.TEXTURE0);
-                    gl.bindTexture(gl.TEXTURE_2D, state.bgTexture);
+                    gl.bindTexture(gl.TEXTURE_2D, this.bgTexture);
                     gl.uniform1i(this.locs.bgTex, 0);
-                    
-                    if (this.currentImg !== state.bgImage) {
-                         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, state.bgImage);
-                         gl.generateMipmap(gl.TEXTURE_2D); 
-                         this.currentImg = state.bgImage;
-                    }
                 }
 
-                gl.clearColor(0,0,0,0);
+                gl.clearColor(0, 0, 0, 0);
                 gl.clear(gl.COLOR_BUFFER_BIT);
                 gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-                requestAnimationFrame(this.render.bind(this));
+                this.hasDrawnStatic = true;
             }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             const canvases = document.querySelectorAll('.portal-canvas');
-            const instances = [];
-            canvases.forEach(canvas => instances.push(new PortalSphere(canvas)));
+            const instances = Array.from(canvases).map((canvas) => new PortalSphere(canvas));
 
-            // Load Default Background
-            const bgImg = new Image();
-            bgImg.crossOrigin = "Anonymous";
-            bgImg.onload = () => {
-                document.getElementById('bg-layer').style.backgroundImage = `url(${defaultBg})`;
-                document.getElementById('procedural-bg').style.display = 'none';
-                state.bgImage = bgImg;
-                state.hasTexture = true;
-                
-                instances.forEach(inst => {
-                    const gl = inst.gl;
-                    const tex = gl.createTexture();
-                    gl.bindTexture(gl.TEXTURE_2D, tex);
-                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-                    state.bgTexture = tex; 
+            let rafId = null;
+            function tick(timeMs) {
+                if (document.visibilityState === 'visible') {
+                    instances.forEach((inst) => {
+                        if (!prefersReducedMotion.matches || !inst.hasDrawnStatic) {
+                            inst.draw(timeMs);
+                        }
+                    });
+                }
+                if (!prefersReducedMotion.matches) {
+                    rafId = requestAnimationFrame(tick);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            function renderOnce() {
+                instances.forEach((inst) => {
+                    inst.hasDrawnStatic = false;
+                    inst.draw(0);
                 });
-            };
-            bgImg.src = defaultBg;
+            }
 
-            // UI Elements
+            if (prefersReducedMotion.matches) {
+                renderOnce();
+            } else {
+                rafId = requestAnimationFrame(tick);
+            }
+
+            prefersReducedMotion.addEventListener('change', () => {
+                if (prefersReducedMotion.matches) {
+                    if (rafId) cancelAnimationFrame(rafId);
+                    rafId = null;
+                    renderOnce();
+                } else if (!rafId) {
+                    rafId = requestAnimationFrame(tick);
+                }
+            });
+
+            // Optics Lab controls
             const warpSlider = document.getElementById('warpSlider');
             const warpVal = document.getElementById('warpVal');
             const refractSlider = document.getElementById('refractSlider');
@@ -958,121 +1882,118 @@
             const bgInput = document.getElementById('bgInput');
             const bgLayer = document.getElementById('bg-layer');
             const controlsPanel = document.getElementById('controls-panel');
+            const openOpticsBtn = document.getElementById('open-optics-btn');
             const closeControls = document.getElementById('close-controls');
 
-            // --- Control Logic ---
-            
-            // Allow double click on main D'Verse text to open controls
-            document.querySelector('.title-glass').addEventListener('dblclick', () => {
-                controlsPanel.classList.remove('hidden');
+            function setOpticsOpen(isOpen) {
+                controlsPanel.classList.toggle('hidden', !isOpen);
+                openOpticsBtn.setAttribute('aria-expanded', String(isOpen));
+                if (isOpen) {
+                    closeControls.focus();
+                } else {
+                    openOpticsBtn.focus();
+                }
+            }
+
+            openOpticsBtn.addEventListener('click', () => {
+                setOpticsOpen(controlsPanel.classList.contains('hidden'));
             });
-            closeControls.addEventListener('click', () => controlsPanel.classList.add('hidden'));
+            document.querySelector('.title-glass').addEventListener('dblclick', () => {
+                setOpticsOpen(true);
+            });
+            closeControls.addEventListener('click', () => setOpticsOpen(false));
+
+            function onOpticsChange() {
+                if (prefersReducedMotion.matches) renderOnce();
+            }
 
             warpSlider.addEventListener('input', (e) => {
                 state.warp = e.target.value / 100.0;
-                warpVal.innerText = e.target.value + "%";
+                warpVal.textContent = `${e.target.value}%`;
+                onOpticsChange();
             });
 
             refractSlider.addEventListener('input', (e) => {
                 state.ior = e.target.value / 100.0;
-                refractVal.innerText = state.ior.toFixed(2);
+                refractVal.textContent = state.ior.toFixed(2);
+                onOpticsChange();
             });
 
             distSlider.addEventListener('input', (e) => {
                 state.bgDist = e.target.value / 10.0;
-                distVal.innerText = state.bgDist.toFixed(1);
+                distVal.textContent = state.bgDist.toFixed(1);
+                onOpticsChange();
             });
 
             aberrationSlider.addEventListener('input', (e) => {
-                state.aberration = e.target.value / 10000.0; 
-                aberrationVal.innerText = state.aberration.toFixed(4);
+                state.aberration = e.target.value / 10000.0;
+                aberrationVal.textContent = state.aberration.toFixed(4);
+                onOpticsChange();
             });
 
             blurSlider.addEventListener('input', (e) => {
                 state.blur = e.target.value / 100.0;
-                blurVal.innerText = state.blur.toFixed(1);
+                blurVal.textContent = state.blur.toFixed(1);
+                onOpticsChange();
             });
 
             flipToggle.addEventListener('change', (e) => {
                 state.flip = e.target.checked;
+                onOpticsChange();
             });
 
             bgInput.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = (event) => {
-                        const img = new Image();
-                        img.onload = () => {
-                            bgLayer.style.backgroundImage = `url(${event.target.result})`;
-                            document.getElementById('procedural-bg').style.display = 'none';
-                            state.bgImage = img;
-                            state.hasTexture = true;
-                            // Re-init textures in contexts
-                            instances.forEach(inst => {
-                                const gl = inst.gl;
-                                const tex = gl.createTexture();
-                                gl.bindTexture(gl.TEXTURE_2D, tex);
-                                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-                                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-                                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-                                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-                                state.bgTexture = tex; 
-                            });
-                        };
-                        img.src = event.target.result;
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        bgLayer.style.backgroundImage = `url(${event.target.result})`;
+                        document.getElementById('procedural-bg').style.display = 'none';
+                        state.bgImage = img;
+                        state.hasTexture = true;
+                        instances.forEach((inst) => inst.updateTexture(img));
+                        onOpticsChange();
                     };
-                    reader.readAsDataURL(file);
-                }
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
             });
 
-            // Scroll Logic (Elastic)
-            const track = document.getElementById('horizontal-track');
-            window.addEventListener('scroll', () => {
-                if (false) {
-                    const maxScroll = document.body.scrollHeight - window.innerHeight;
-                    // Allow slight overscroll visual
-                    const percentage = window.scrollY / maxScroll;
-                    
-                    const trackWidth = track.scrollWidth;
-                    const windowWidth = window.innerWidth;
-                    
-                    // Elastic Bounce Logic (Simple Linear Overscroll)
-                    // CSS transition on the track handles the smoothing
-                    const moveAmount = (trackWidth - windowWidth + 100) * percentage;
-                    
-                    track.style.transform = `translateX(-${moveAmount}px)`;
-                } else {
-                    track.style.transform = 'none';
-                }
+            // Portal link transitions (preserves Cmd/Ctrl/Shift/middle-click natively)
+            const portalLinks = document.querySelectorAll('.portal-group');
+            portalLinks.forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    if (prefersReducedMotion.matches) return;
+                    e.preventDefault();
+                    const visual = link.querySelector('.portal-wrapper');
+                    if (visual) visual.classList.add('portal-opening');
+                    const targetUrl = link.getAttribute('href') || link.dataset.url;
+                    setTimeout(() => { window.location.href = targetUrl; }, 380);
+                });
             });
 
-            // Auth Interactions
-            const portals = document.querySelectorAll('.portal-wrapper');
+            // Auth UI
             const signInLink = document.getElementById('sign-in-link');
             const userProfile = document.getElementById('user-profile');
             const userAvatar = document.getElementById('user-avatar');
             const userName = document.getElementById('user-name');
             const userCredits = document.getElementById('user-credits');
             const logoutBtn = document.getElementById('logout-btn');
-
-            portals.forEach(portal => {
-                portal.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    portal.classList.add('portal-opening');
-                    setTimeout(() => { window.location.href = portal.parentElement.dataset.url; }, 800);
-                });
-            });
+            const dreamBtn = document.getElementById('dream-portal-btn');
 
             function avatarFallback(name) {
-                const initial = encodeURIComponent((name || "D").charAt(0).toUpperCase());
-                return `https://placehold.co/96x96/111827/ffffff?text=${initial}`;
+                const initial = (name || 'D').charAt(0).toUpperCase();
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" fill="#181b23"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-size="40" font-weight="600">${initial}</text></svg>`;
+                return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
             }
 
             function renderSignedOut() {
                 signInLink.classList.remove('hidden');
                 userProfile.classList.add('hidden');
-                document.getElementById('dream-portal-btn').classList.add('hidden');
+                dreamBtn.classList.add('hidden');
             }
 
             function renderSignedIn(session) {
@@ -1080,9 +2001,10 @@
                 const name = meta.full_name || meta.name || session?.user?.email || "D'Verse User";
                 signInLink.classList.add('hidden');
                 userProfile.classList.remove('hidden');
-                document.getElementById('dream-portal-btn').classList.remove('hidden');
+                dreamBtn.classList.remove('hidden');
                 userName.textContent = name;
-                userCredits.textContent = session?.user?.email || "D'Verse Id";
+                userCredits.textContent = session?.user?.email || "D'Verse ID";
+                userAvatar.alt = `${name} profile photo`;
                 userAvatar.src = meta.avatar_url || meta.picture || avatarFallback(name);
             }
 
@@ -1090,13 +2012,13 @@
                 e.preventDefault();
                 startDverseLogin().catch((error) => {
                     console.error('DVerse login failed:', error);
-                    signInLink.textContent = "Sign-in failed";
+                    signInLink.querySelector('span').textContent = 'Sign-in failed — try again';
                 });
             };
 
             async function startDverseLogin() {
                 if (!dverseSupabase) {
-                    signInLink.textContent = "Auth unavailable";
+                    signInLink.querySelector('span').textContent = 'Sign-in unavailable';
                     return;
                 }
                 const { error } = await dverseSupabase.auth.signInWithOAuth({
@@ -1135,41 +2057,82 @@
 
             initDverseAuth();
 
-            // Dream Modal
-            const dreamBtn = document.getElementById('dream-portal-btn');
+            // Dream Modal (with keyboard Escape + focus restoration)
             const dreamModal = document.getElementById('dream-modal-overlay');
             const closeDream = document.getElementById('close-dream-modal');
             const genDreamBtn = document.getElementById('generate-dream-btn');
             const dreamInput = document.getElementById('dream-input');
+            const dreamError = document.getElementById('dream-error');
             const dreamResults = document.getElementById('dream-results');
             const dreamLoading = document.getElementById('dream-loading');
             const dreamForm = document.getElementById('dream-form');
 
-            dreamBtn.addEventListener('click', () => { dreamModal.classList.remove('hidden'); dreamForm.classList.remove('hidden'); dreamResults.classList.add('hidden'); });
-            closeDream.addEventListener('click', () => dreamModal.classList.add('hidden'));
+            function openDreamModal() {
+                dreamModal.classList.remove('hidden');
+                dreamForm.classList.remove('hidden');
+                dreamResults.classList.add('hidden');
+                dreamLoading.classList.add('hidden');
+                dreamError.classList.add('hidden');
+                dreamInput.focus();
+            }
 
-            genDreamBtn.addEventListener('click', async () => {
-                const prompt = dreamInput.value.trim();
-                if(!prompt) return;
-                dreamForm.classList.add('hidden'); dreamLoading.classList.remove('hidden');
-                try {
-                    const cleaned = prompt.replace(/[^\w\s'-]/g, '').trim().split(/\s+/).slice(0, 4).join(' ');
-                    const data = {
-                        portalName: cleaned ? `D'${cleaned}` : "D'New Portal",
-                        tagline: "A D'Verse idea ready to prototype.",
-                        description: `Saved as a local concept for now: ${prompt}`
-                    };
-                    dreamResults.innerHTML = `
-                        <h3 class="text-xl font-bold text-accent-blue mt-2">${data.portalName}</h3>
-                        <p class="text-gray-300 italic mb-2">"${data.tagline}"</p>
-                        <p class="text-gray-400 mb-4 text-sm">${data.description}</p>
-                        <button onclick="document.getElementById('dream-modal-overlay').classList.add('hidden')" class="w-full mt-4 border border-gray-600 text-gray-300 py-2 rounded hover:bg-gray-800">Close</button>
-                    `;
-                    dreamLoading.classList.add('hidden'); dreamResults.classList.remove('hidden');
-                } catch(e) {
-                    dreamResults.innerHTML = `<p class="text-red-400">Error dreaming.</p><button onclick="document.getElementById('dream-modal-overlay').classList.add('hidden')" class="w-full mt-4 border border-gray-600 text-gray-300 py-2 rounded">Close</button>`;
-                    dreamLoading.classList.add('hidden'); dreamResults.classList.remove('hidden');
+            function closeDreamModal() {
+                dreamModal.classList.add('hidden');
+                dreamBtn.focus();
+            }
+
+            dreamBtn.addEventListener('click', openDreamModal);
+            closeDream.addEventListener('click', closeDreamModal);
+            dreamModal.addEventListener('click', (e) => {
+                if (e.target === dreamModal) closeDreamModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!dreamModal.classList.contains('hidden')) closeDreamModal();
+                    if (!controlsPanel.classList.contains('hidden')) setOpticsOpen(false);
                 }
+            });
+
+            genDreamBtn.addEventListener('click', () => {
+                const prompt = dreamInput.value.trim();
+                if (!prompt) {
+                    dreamError.textContent = 'Enter a short description of your portal idea.';
+                    dreamError.classList.remove('hidden');
+                    dreamInput.setAttribute('aria-invalid', 'true');
+                    dreamInput.focus();
+                    return;
+                }
+                dreamError.classList.add('hidden');
+                dreamInput.removeAttribute('aria-invalid');
+                dreamForm.classList.add('hidden');
+                dreamLoading.classList.remove('hidden');
+
+                const cleaned = prompt.replace(/[^\w\s'-]/g, '').trim().split(/\s+/).slice(0, 4).join(' ');
+                const portalName = cleaned ? `D'${cleaned}` : "D'New Portal";
+
+                dreamResults.replaceChildren();
+                const heading = document.createElement('h3');
+                heading.className = 'dream-result-title';
+                heading.textContent = portalName;
+
+                const tagline = document.createElement('p');
+                tagline.className = 'dream-result-tagline';
+                tagline.textContent = "A D'Verse concept ready to prototype.";
+
+                const desc = document.createElement('p');
+                desc.className = 'dream-result-desc';
+                desc.textContent = `Saved locally as a concept: ${prompt}`;
+
+                const doneBtn = document.createElement('button');
+                doneBtn.type = 'button';
+                doneBtn.className = 'btn modal-submit';
+                doneBtn.textContent = 'Close';
+                doneBtn.addEventListener('click', closeDreamModal);
+
+                dreamResults.append(heading, tagline, desc, doneBtn);
+                dreamLoading.classList.add('hidden');
+                dreamResults.classList.remove('hidden');
+                doneBtn.focus();
             });
         });
     </script>
