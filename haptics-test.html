@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS Haptics Diagnostic</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #0a0a0c;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p { font-size: 13px; color: #a1a1aa; margin: 0 0 18px; line-height: 1.45; }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 600;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+    }
+    /* Test B: exact project-fathom sibling full-size switch, opacity: 0, untouched appearance */
+    .wrap-b { position: relative; display: inline-flex; }
+    .wrap-b .pill { pointer-events: none; }
+    .switch-b {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+      clip-path: inset(0 round 999px);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    /* Test C: same as B but opacity: 0.01 */
+    .switch-c {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      margin: 0;
+      opacity: 0.01;
+      cursor: pointer;
+      clip-path: inset(0 round 999px);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    /* Test D: label wrapping full-size switch inside a div */
+    .wrap-d { position: relative; display: inline-flex; }
+    .label-d {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .switch-d {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* Test E: real <button> with label+switch inside */
+    .btn-e { position: relative; }
+    /* Debug readout */
+    #log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #141418;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #86efac;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>iOS Haptics Test Lab</h1>
+  <p>Tap each one on your iPhone and tell me which letters buzz (A, B, C, D, E).</p>
+
+  <div class="card">
+    <div class="card-title">A — Raw visible native switch (baseline)</div>
+    <input type="checkbox" switch id="sw-a" style="transform: scale(1.3); margin: 8px;" />
+  </div>
+
+  <div class="card">
+    <div class="card-title">B — Direct-tap full-bleed switch (opacity: 0, untouched appearance)</div>
+    <div class="wrap-b">
+      <span class="pill">Tap B</span>
+      <input type="checkbox" switch class="switch-b" id="sw-b" aria-hidden="true" tabindex="-1" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">C — Direct-tap full-bleed switch (opacity: 0.01)</div>
+    <div class="wrap-b">
+      <span class="pill">Tap C</span>
+      <input type="checkbox" switch class="switch-c" id="sw-c" aria-hidden="true" tabindex="-1" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">D — Transparent label + hidden switch (inside div)</div>
+    <div class="wrap-d" id="div-d">
+      <span class="pill">Tap D</span>
+      <label class="label-d" id="lbl-d"><input type="checkbox" switch class="switch-d" id="sw-d" /></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">E — Transparent label + hidden switch (inside real &lt;button&gt;)</div>
+    <button type="button" class="pill btn-e" id="btn-e">
+      Tap E
+      <label class="label-d" id="lbl-e"><input type="checkbox" switch class="switch-d" id="sw-e" /></label>
+    </button>
+  </div>
+
+  <div id="log">Loading...</div>
+
+  <script>
+    const logEl = document.getElementById('log');
+    const ua = navigator.userAgent || '';
+    const isIOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const hasSwitch = 'switch' in HTMLInputElement.prototype;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lines = [
+      'UA: ' + ua,
+      'isIOS: ' + isIOS + ' | hasSwitch: ' + hasSwitch + ' | reducedMotion: ' + reduce,
+      '--- events ---'
+    ];
+    function add(msg) {
+      lines.push(new Date().toLocaleTimeString() + ' ' + msg);
+      if (lines.length > 16) lines.splice(3, 1);
+      logEl.textContent = lines.join('\n');
+    }
+    logEl.textContent = lines.join('\n');
+
+    ['a', 'b', 'c', 'd', 'e'].forEach(k => {
+      const sw = document.getElementById('sw-' + k);
+      sw.addEventListener('change', () => add(k.toUpperCase() + ': switch change (checked=' + sw.checked + ')'));
+    });
+    document.getElementById('btn-e').addEventListener('click', (e) => add('E: button click (target=' + e.target.tagName + ')'));
+  </script>
+</body>
+</html>
